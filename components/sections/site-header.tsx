@@ -9,8 +9,8 @@ import { ThemeToggle } from "@/components/shared/theme-toggle";
 const navLinks = [
   { href: "#hero", id: "hero", label: "Home" },
   { href: "#tentang", id: "tentang", label: "About" },
-  { href: "#proyek", id: "proyek", label: "Projects" },
   { href: "#pengalaman", id: "pengalaman", label: "Experience" },
+  { href: "#proyek", id: "proyek", label: "Projects" },
   { href: "#kontak", id: "kontak", label: "Contact" },
 ];
 
