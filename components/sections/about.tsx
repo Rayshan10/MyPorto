@@ -50,34 +50,49 @@ export async function About() {
 
         {/* Foto formal */}
         <Reveal delay={0.1}>
-          <figure className="mx-auto w-full max-w-[18rem] sm:max-w-[20rem] lg:mr-0 lg:ml-auto lg:max-w-[19rem]">
-            <div className="mb-3 flex items-baseline justify-between font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground">
-              <span className="inline-flex items-center gap-2">
-                <span className="h-px w-6 bg-brand" aria-hidden />
-                Foto formal
-              </span>
-              <span>2026</span>
+          <figure className="relative mx-auto w-full max-w-[20rem] sm:max-w-[22rem] lg:mr-0 lg:ml-auto lg:max-w-[22rem]">
+            {/* Dekorasi di belakang foto */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+              <div
+                className="absolute -inset-5 lg:-inset-8"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(color-mix(in srgb, var(--foreground) 26%, transparent) 1px, transparent 1px)",
+                  backgroundSize: "16px 16px",
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)",
+                  maskComposite: "intersect",
+                  WebkitMaskComposite: "source-in",
+                }}
+              />
+              <div
+                className="absolute -inset-8"
+                style={{
+                  background:
+                    "radial-gradient(60% 50% at 28% 22%, var(--photo-glow) 0%, transparent 70%)",
+                }}
+              />
+              <div className="absolute inset-0 translate-x-3 translate-y-3 border border-border" />
+              <div className="absolute inset-0 -translate-x-3 -translate-y-3 border border-border/40" />
+              <div className="absolute -left-4 top-14 bottom-14 w-[2px] bg-brand" />
+              <div className="absolute -top-4 right-8 h-[2px] w-16 bg-brand/70" />
+              <div className="absolute -bottom-4 left-10 h-[2px] w-10 bg-brand/50" />
             </div>
 
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-border bg-card">
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-border bg-card shadow-[var(--photo-shadow)]">
               <Image
                 src={photo}
                 alt={`Foto formal ${profile.full_name}`}
                 fill
-                sizes="(min-width: 1024px) 19rem, (min-width: 640px) 320px, 288px"
+                sizes="(min-width: 1024px) 22rem, (min-width: 640px) 352px, 320px"
                 className="object-cover object-[50%_12%] grayscale contrast-[1.05] brightness-[0.96]"
               />
               <div
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/5 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-background/25 via-transparent to-transparent"
               />
               <div aria-hidden className="grain absolute inset-0" />
             </div>
-
-            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
-              <span>{profile.full_name}</span>
-              <span>{profile.headline}</span>
-            </figcaption>
           </figure>
         </Reveal>
       </div>
