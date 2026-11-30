@@ -20,24 +20,41 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const ids = navLinks.map((link) => link.id);
-
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
 
-      let current = "hero";
-      for (const id of ids) {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= 160) {
-          current = id;
+      // Pilih section yang paling dekat dengan header (top terbesar yang masih
+      // di bawah ambang), bukan yang terakhir di daftar — supaya urutan nav
+      // tidak memengaruhi hasil.
+      let current = navLinks[0].id;
+      let closest = -Infinity;
+
+      for (const link of navLinks) {
+        const element = document.getElementById(link.id);
+        if (!element) continue;
+        const top = element.getBoundingClientRect().top;
+        if (top <= 160 && top > closest) {
+          closest = top;
+          current = link.id;
         }
       }
+
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY >= scrollable - 4) {
+        current = navLinks[navLinks.length - 1].id;
+      }
+
       setActive(current);
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -75,6 +92,8 @@ export function SiteHeader() {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={() => setActive(link.id)}
+                aria-current={isActive ? "true" : undefined}
                 className={cn(
                   "relative py-1 text-[0.95rem] transition-colors duration-200",
                   isActive
@@ -125,7 +144,10 @@ export function SiteHeader() {
             <a
               key={link.href}
               href={link.href}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                setActive(link.id);
+              }}
               className={cn(
                 "border-b border-border/60 px-1 py-3.5 text-sm last:border-b-0",
                 active === link.id
