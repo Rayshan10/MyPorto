@@ -22,12 +22,15 @@ export async function ProjectsSection() {
           />
         </Reveal>
 
-        <div className="mt-10 flex items-center justify-between border-t border-foreground/25 pt-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
-          <span>Proyek unggulan</span>
-          <span>({String(featured.length).padStart(2, "0")})</span>
+        <div className="mt-12 flex items-center justify-between border-t border-foreground/25 pt-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
+          <span className="inline-flex items-center gap-2.5">
+            <span className="h-px w-6 bg-brand" aria-hidden />
+            Proyek unggulan
+          </span>
+          <span>{String(featured.length).padStart(2, "0")} studi kasus</span>
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5">
           {featured.map((project, index) => (
             <Reveal key={project.slug} delay={index * 0.05}>
               <ProjectCard project={project} featured index={index + 1} />
@@ -36,26 +39,31 @@ export async function ProjectsSection() {
         </div>
 
         {others.length > 0 ? (
-          <div className="mt-14">
+          <div className="mt-16">
             <div className="flex items-center justify-between border-t border-foreground/25 pt-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
-              <span>Proyek lainnya</span>
-              <span>({String(others.length).padStart(2, "0")})</span>
+              <span className="inline-flex items-center gap-2.5">
+                <span className="h-px w-6 bg-brand/60" aria-hidden />
+                Proyek lainnya
+              </span>
+              <span>{String(others.length).padStart(2, "0")} proyek</span>
             </div>
 
-            <div className="mt-1">
+            <div>
               {others.map((project, index) => (
                 <Reveal key={project.slug} delay={index * 0.04}>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="group grid grid-cols-[28px_1fr_auto] items-center gap-4 border-b border-border py-4 transition-colors hover:bg-card sm:grid-cols-[40px_1fr_170px_90px] sm:gap-6"
+                    className="group grid grid-cols-[28px_1fr_auto] items-center gap-4 border-b border-border py-5 transition-colors hover:bg-foreground/[0.03] sm:grid-cols-[40px_1fr_170px_90px] sm:gap-6"
                   >
-                    <span className="font-mono text-[0.6rem] text-muted-foreground">
+                    <span className="font-mono text-[0.6rem] text-muted-foreground transition-colors duration-300 group-hover:text-brand">
                       {String(featured.length + index + 1).padStart(2, "0")}
                     </span>
 
                     <div className="min-w-0">
-                      <p className="text-sm font-medium">{project.title}</p>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
+                      <p className="text-sm font-medium transition-colors duration-300 group-hover:text-foreground">
+                        {project.title}
+                      </p>
+                      <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
                         {project.summary}
                       </p>
                     </div>
@@ -68,7 +76,7 @@ export async function ProjectsSection() {
 
                     <div className="flex items-center justify-end gap-3 font-mono text-[0.6rem] text-muted-foreground">
                       {project.year}
-                      <ArrowUpRight className="size-3.5 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                      <ArrowUpRight className="size-3.5 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" />
                     </div>
                   </Link>
                 </Reveal>
