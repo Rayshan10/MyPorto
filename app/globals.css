@@ -230,6 +230,35 @@
 }
 
 @layer utilities {
+  .hero-scrim {
+    background-image: linear-gradient(
+      to right,
+      var(--background) 0%,
+      var(--background) 12%,
+      color-mix(in srgb, var(--background) 92%, transparent) 56%,
+      color-mix(in srgb, var(--background) 20%, transparent) 100%
+    );
+  }
+
+  .light .hero-scrim {
+    background-image: linear-gradient(
+      to right,
+      var(--background) 0%,
+      var(--background) 10%,
+      color-mix(in srgb, var(--background) 72%, transparent) 54%,
+      color-mix(in srgb, var(--background) 4%, transparent) 100%
+    );
+  }
+
+  .hero-photo {
+    filter: grayscale(1) contrast(1.08) brightness(0.92);
+  }
+
+  .light .hero-photo {
+    filter: grayscale(1) contrast(1.02) brightness(1.05);
+    opacity: 0.94;
+  }
+
   .grain::after {
     content: "";
     position: absolute;

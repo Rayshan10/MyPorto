@@ -27,14 +27,14 @@ export async function Hero() {
           }}
         />
 
-        <div className="hero-media absolute inset-y-0 right-0 w-full sm:w-[72%] lg:w-[52%]">
+        <div className="hero-media absolute inset-y-0 right-0 w-full sm:w-[68%] lg:w-[52%]">
           <Image
             src="/images/profil.webp"
             alt="Potret hitam putih Rayshan Gani Putra"
             fill
             priority
-            sizes="(min-width: 1024px) 52vw, (min-width: 640px) 72vw, 100vw"
-            className="object-cover object-[35%_73%] grayscale contrast-[1.08] brightness-[0.92] sm:object-[50%_73%]"
+            sizes="(min-width: 1024px) 52vw, (min-width: 640px) 68vw, 100vw"
+            className="hero-photo object-cover object-[24%_72%] sm:object-[50%_73%]"
             style={{
               maskImage:
                 "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.02) 3%, rgba(0,0,0,0.074) 6%, rgba(0,0,0,0.156) 9%, rgba(0,0,0,0.259) 12%, rgba(0,0,0,0.376) 15%, rgba(0,0,0,0.5) 18%, rgba(0,0,0,0.624) 21%, rgba(0,0,0,0.741) 24%, rgba(0,0,0,0.844) 27%, rgba(0,0,0,0.926) 30%, rgba(0,0,0,0.981) 33%, #000 36%)",
@@ -44,7 +44,7 @@ export async function Hero() {
           />
         </div>
 
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/45 sm:hidden" />
+        <div className="hero-scrim absolute inset-0 lg:hidden" />
         <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-background/85 via-background/40 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-background via-background/50 to-transparent" />
 
@@ -55,7 +55,7 @@ export async function Hero() {
 
       <div className="relative">
         <div className="container-page relative flex min-h-svh flex-col justify-center pt-[clamp(6.5rem,20vh,13rem)] pb-[clamp(2rem,4.5vh,3rem)] lg:pt-[clamp(6.5rem,25vh,13rem)]">
-          <div className="max-w-[40rem]">
+          <div className="max-w-[40rem] sm:max-w-[31rem] lg:max-w-[40rem]">
             <Reveal>
               <p className="flex items-center gap-4 text-[clamp(1.1rem,min(1.5vw,2.7vh),1.65rem)] text-foreground/80 sm:gap-5">
                 <span className="h-[2px] w-16 bg-brand sm:w-20" aria-hidden />
@@ -64,7 +64,7 @@ export async function Hero() {
             </Reveal>
 
             <Reveal delay={0.04}>
-              <h1 className="display mt-[clamp(0.5rem,3vh,1.9rem)] whitespace-nowrap text-[clamp(2.9rem,min(6.9vw,12.2vh),7.6rem)] leading-[0.85] tracking-[-0.01em]">
+              <h1 className="display mt-[clamp(0.5rem,3vh,1.9rem)] whitespace-nowrap text-[clamp(2.9rem,min(6.9vw,12.2vh),7.6rem)] leading-[0.85] tracking-[-0.01em] max-[359px]:text-[2.45rem]">
                 Rayshan
                 <br />
                 Gani Putra
@@ -139,7 +139,7 @@ export async function Hero() {
           <a
             href="#tentang"
             aria-label="Gulir ke bagian tentang"
-            className="float-y absolute right-5 bottom-10 hidden h-14 w-9 place-items-center rounded-full border border-foreground/30 text-foreground/80 transition-colors hover:border-foreground hover:text-foreground lg:grid"
+            className="float-y absolute right-5 bottom-10 hidden h-14 w-9 place-items-center rounded-full border border-foreground/30 bg-background/30 text-foreground/80 backdrop-blur-sm transition-colors hover:border-foreground hover:bg-background/60 hover:text-foreground lg:grid"
           >
             <ArrowDown className="size-4" />
           </a>
