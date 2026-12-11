@@ -51,7 +51,10 @@ IP_HASH_SECRET=
 
 ### Database
 
-Run `supabase/migrations/0001_init.sql` in the Supabase SQL editor, create a public `portfolio` storage bucket, then create the admin user in Supabase Auth (public signup is disabled).
+1. Create a Supabase project and put its URL, anon/publishable key, and service-role/secret key in `.env.local`.
+2. Run `supabase/migrations/0001_init.sql` in the SQL editor. It creates the tables, indexes, RLS policies, and the public `portfolio` storage bucket.
+3. Run `supabase/seed.sql` to load the starter content (profile, 8 projects, experience, skills, certifications). It is idempotent, so it is safe to re-run.
+4. Create the admin user in Supabase Auth. Public signup is disabled, so add the account from the dashboard.
 
 ## Scripts
 
