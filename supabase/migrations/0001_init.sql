@@ -200,6 +200,23 @@ drop policy if exists messages_admin_delete on public.messages;
 create policy messages_admin_delete on public.messages
   for delete to authenticated using (true);
 
+-- GRANTS
+-- Supabase biasanya memberi grant otomatis untuk project baru via default
+-- privileges. Blok ini membuat migrasi tetap benar di project yang dipulihkan
+-- dari pause, atau saat tabel dibuat oleh role yang berbeda.
+grant usage on schema public to anon, authenticated, service_role;
+
+grant select on public.profiles, public.projects, public.experiences,
+  public.skills, public.certifications to anon;
+grant insert on public.messages to anon;
+
+grant select, insert, update, delete on public.profiles, public.projects,
+  public.experiences, public.skills, public.certifications, public.messages
+  to authenticated;
+
+grant all on public.profiles, public.projects, public.experiences,
+  public.skills, public.certifications, public.messages to service_role;
+
 -- STORAGE
 insert into storage.buckets (id, name, public)
 values ('portfolio', 'portfolio', true)
