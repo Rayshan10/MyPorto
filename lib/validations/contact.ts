@@ -20,7 +20,7 @@ export const contactSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(20, "Pesan minimal 20 karakter.")
+    .min(10, "Pesan minimal 10 karakter.")
     .max(4000, "Pesan maksimal 4000 karakter."),
   website: z.string().max(0).optional().or(z.literal("")),
 });
