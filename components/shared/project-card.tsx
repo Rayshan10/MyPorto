@@ -24,7 +24,7 @@ export function ProjectCard({
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex h-full flex-col border border-border bg-card/40 transition-colors duration-300 hover:border-brand/60"
+      className="group flex h-full flex-col border border-border bg-card/40 transition-colors duration-300 hover:border-brand/60 hover:bg-brand/[0.02]"
     >
       <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-[#0b0b0b]">
         {project.thumbnail_url ? (
@@ -36,6 +36,11 @@ export function ProjectCard({
               unoptimized
               className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
             />
+            {figure ? (
+              <span className="absolute top-3 left-3 bg-brand px-1.5 py-0.5 font-mono text-[0.55rem] tracking-[0.1em] text-brand-foreground">
+                {figure}
+              </span>
+            ) : null}
             <span className="absolute top-3 right-3 bg-background/90 px-1.5 py-0.5 font-mono text-[0.58rem] tracking-[0.1em] text-foreground">
               {project.year}
             </span>

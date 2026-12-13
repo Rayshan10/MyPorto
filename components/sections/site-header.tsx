@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Mail, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 const navLinks = [
   { href: "#hero", id: "hero", label: "Home" },
@@ -77,7 +76,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         scrolled || open
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
+          ? "border-b border-brand/30 bg-background/85 backdrop-blur-md"
           : "border-b border-transparent bg-transparent",
       )}
     >
@@ -89,7 +88,7 @@ export function SiteHeader() {
           aria-label="Rayshan Gani Putra — beranda"
         >
           <span className="font-display text-[2rem] font-extrabold leading-none tracking-[-0.1em] text-foreground">
-            RG
+            RG<span className="text-brand">.</span>
           </span>
           <span className="hidden h-7 w-px bg-border sm:block" aria-hidden />
           <span className="hidden text-base font-semibold tracking-tight text-foreground sm:block">
@@ -115,7 +114,7 @@ export function SiteHeader() {
                   "relative py-1 text-[0.95rem] transition-colors duration-200",
                   isActive
                     ? "text-foreground"
-                    : "text-foreground/60 hover:text-foreground",
+                    : "text-foreground/60 hover:text-brand",
                 )}
               >
                 {link.label}
@@ -132,10 +131,19 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <ThemeToggle />
+          <a
+            href={hrefFor("#kontak")}
+            onClick={() => {
+              if (onHome) setActive("kontak");
+            }}
+            className="hidden h-10 items-center gap-2 bg-brand px-4 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-brand-foreground transition-colors hover:bg-brand/85 lg:inline-flex"
+          >
+            <Mail className="size-3.5" />
+            Hubungi
+          </a>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-lg border border-border/80 text-foreground lg:hidden"
+            className="grid size-10 place-items-center rounded-lg border border-border/80 text-foreground transition-colors hover:border-brand/60 hover:text-brand lg:hidden"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -166,10 +174,10 @@ export function SiteHeader() {
                 if (onHome) setActive(link.id);
               }}
               className={cn(
-                "border-b border-border/60 px-1 py-3.5 text-sm last:border-b-0",
+                "border-b border-l-2 border-border/60 border-l-transparent pl-3 text-sm py-3.5 last:border-b-0",
                 current === link.id
-                  ? "text-foreground"
-                  : "text-muted-foreground",
+                  ? "border-l-brand text-foreground"
+                  : "text-muted-foreground hover:text-brand",
               )}
             >
               {link.label}

@@ -45,7 +45,7 @@ export function ProjectPager({ projects }: { projects: Project[] }) {
           type="button"
           onClick={() => goTo(current - 1)}
           disabled={current === 1}
-          className="inline-flex h-8 items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-35"
+          className="inline-flex h-8 items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-brand disabled:pointer-events-none disabled:opacity-35"
         >
           <ChevronLeft className="size-3.5" />
           Sebelumnya
@@ -77,7 +77,7 @@ export function ProjectPager({ projects }: { projects: Project[] }) {
           type="button"
           onClick={() => goTo(current + 1)}
           disabled={current === totalPages}
-          className="inline-flex h-8 items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-35"
+          className="inline-flex h-8 items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-brand disabled:pointer-events-none disabled:opacity-35"
         >
           Berikutnya
           <ChevronRight className="size-3.5" />
@@ -86,3 +86,4 @@ export function ProjectPager({ projects }: { projects: Project[] }) {
     </div>
   );
 }
+

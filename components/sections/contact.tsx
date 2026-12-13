@@ -47,7 +47,9 @@ export async function ContactSection() {
                 <span className="h-px w-6 bg-brand" aria-hidden />
                 Saluran
               </span>
-              <span>{String(channels.length).padStart(2, "0")}</span>
+              <span className="text-brand">
+                {String(channels.length).padStart(2, "0")}
+              </span>
             </div>
 
             <div>
@@ -61,7 +63,7 @@ export async function ContactSection() {
                       channel.href.startsWith("http") ? "_blank" : undefined
                     }
                     rel="noreferrer"
-                    className="group flex items-center gap-4 border-b border-border py-4 transition-colors duration-300 hover:bg-foreground/[0.03]"
+                    className="group flex items-center gap-4 border-b border-border py-4 transition-colors duration-300 hover:bg-brand/[0.04]"
                   >
                     <span className="grid size-9 shrink-0 place-items-center border border-border text-muted-foreground transition-colors duration-300 group-hover:border-brand/60 group-hover:text-brand">
                       <Icon className="size-4" />
@@ -87,7 +89,7 @@ export async function ContactSection() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="relative border border-border bg-card/40">
+            <div className="relative border border-brand/25 bg-card/40">
               <span
                 aria-hidden
                 className="absolute top-0 left-0 h-px w-24 bg-gradient-to-r from-brand to-transparent"

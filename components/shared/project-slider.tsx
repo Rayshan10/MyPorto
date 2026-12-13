@@ -184,14 +184,14 @@ export function ProjectSlider({ project }: { project: Project }) {
                 "h-1 flex-1 transition-all duration-300 sm:flex-none",
                 position === index
                   ? "bg-brand sm:w-7"
-                  : "bg-border hover:bg-foreground/40 sm:w-3",
+                  : "bg-brand/20 hover:bg-brand/50 sm:w-3",
               )}
             />
           ))}
         </div>
 
         <span
-          className="shrink-0 font-mono text-[0.6rem] tracking-[0.14em] text-foreground"
+          className="shrink-0 font-mono text-[0.6rem] tracking-[0.14em] text-brand"
           aria-live="polite"
         >
           {pad(index + 1)}

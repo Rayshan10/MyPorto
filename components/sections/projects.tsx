@@ -23,7 +23,9 @@ export async function ProjectsSection() {
             <span className="h-px w-6 bg-brand" aria-hidden />
             Semua proyek
           </span>
-          <span>{String(projects.length).padStart(2, "0")} proyek</span>
+          <span className="text-brand">
+            {String(projects.length).padStart(2, "0")} proyek
+          </span>
         </div>
 
         <ProjectPager projects={projects} />

@@ -57,7 +57,7 @@ export async function About() {
                 className="absolute -inset-5 lg:-inset-8"
                 style={{
                   backgroundImage:
-                    "radial-gradient(color-mix(in srgb, var(--foreground) 26%, transparent) 1px, transparent 1px)",
+                    "radial-gradient(color-mix(in srgb, var(--brand) 34%, transparent) 1px, transparent 1px)",
                   backgroundSize: "16px 16px",
                   maskImage:
                     "linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)",

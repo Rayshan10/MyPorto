@@ -26,11 +26,11 @@ export async function ExperienceSection() {
                 {/* Garis waktu */}
                 <span
                   aria-hidden
-                  className="absolute inset-y-10 left-0 w-px bg-border transition-colors duration-300 group-hover:bg-brand"
+                  className="absolute inset-y-10 left-0 w-px bg-brand/25 transition-colors duration-300 group-hover:bg-brand"
                 />
                 <span
                   aria-hidden
-                  className="absolute top-10 left-0 size-2 -translate-x-1/2 -translate-y-1/2 border border-border bg-background transition-colors duration-300 group-hover:border-brand group-hover:bg-brand"
+                  className="absolute top-10 left-0 size-2 -translate-x-1/2 -translate-y-1/2 border border-brand/60 bg-background transition-colors duration-300 group-hover:border-brand group-hover:bg-brand"
                 />
 
                 {/* Rel meta */}
@@ -43,7 +43,7 @@ export async function ExperienceSection() {
                     <span>{experience.employment_type}</span>
                   </div>
 
-                  <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-foreground">
+                  <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-brand">
                     {formatRange(experience.start_date, experience.end_date)}
                   </p>
 

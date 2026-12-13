@@ -64,21 +64,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <article className="container-page pt-28 pb-10 sm:pt-32 sm:pb-14">
           <Link
             href="/#proyek"
-            className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-brand"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="size-3.5 text-brand" />
             Kembali ke proyek
           </Link>
 
           <header className="mt-8">
             <div className="flex items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted-foreground">
-              <span>{project.year}</span>
-              <span className="h-px w-8 bg-border" aria-hidden />
+              <span className="text-brand">{project.year}</span>
+              <span className="h-px w-8 bg-brand/40" aria-hidden />
               <span>{project.role}</span>
             </div>
 
             <h1 className="display mt-5 max-w-4xl text-4xl text-balance sm:text-6xl lg:text-7xl">
               {project.title}
+              <span className="text-brand">.</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -123,8 +124,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {sections.map((section) => (
               <section key={section.key}>
                 <div className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em]">
-                  <span>{section.index}</span>
-                  <span className="h-px w-5 bg-border" aria-hidden />
+                  <span className="bg-brand px-1.5 py-0.5 text-[0.55rem] leading-none font-semibold text-brand-foreground">
+                    {section.index}
+                  </span>
+                  <span className="h-px w-5 bg-brand/40" aria-hidden />
                   <span className="text-muted-foreground">
                     {section.label}
                   </span>
@@ -136,10 +139,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ))}
           </div>
 
-          <div className="mt-16 border-t border-foreground/25 pt-3">
+          <div className="mt-16 border-t border-brand/25 pt-3">
             <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
-              <span>Proyek lainnya</span>
-              <span>({String(otherProjects.length).padStart(2, "0")})</span>
+              <span className="inline-flex items-center gap-2.5">
+                <span className="h-px w-6 bg-brand" aria-hidden />
+                Proyek lainnya
+              </span>
+              <span className="text-brand">
+                ({String(otherProjects.length).padStart(2, "0")})
+              </span>
             </div>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

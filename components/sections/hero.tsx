@@ -27,6 +27,15 @@ export async function Hero() {
           }}
         />
 
+        {/* Pendar merah tipis supaya komposisi tidak monoton abu-abu. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(55% 60% at 6% 92%, rgba(229, 9, 20, 0.20) 0%, transparent 68%)",
+          }}
+        />
+
         <div className="hero-media absolute inset-y-0 right-0 w-full sm:w-[68%] lg:w-[52%]">
           <Image
             src="/images/profil.webp"
@@ -139,7 +148,7 @@ export async function Hero() {
           <a
             href="#tentang"
             aria-label="Gulir ke bagian tentang"
-            className="float-y absolute right-5 bottom-10 hidden h-14 w-9 place-items-center rounded-full border border-foreground/30 bg-background/30 text-foreground/80 backdrop-blur-sm transition-colors hover:border-foreground hover:bg-background/60 hover:text-foreground lg:grid"
+            className="float-y absolute right-5 bottom-10 hidden h-14 w-9 place-items-center rounded-full border border-foreground/30 bg-background/30 text-foreground/80 backdrop-blur-sm transition-colors hover:border-brand hover:bg-brand/10 hover:text-brand lg:grid"
           >
             <ArrowDown className="size-4" />
           </a>

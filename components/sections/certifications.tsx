@@ -24,7 +24,7 @@ export async function CertificationsSection() {
             <span className="h-px w-6 bg-brand" aria-hidden />
             Kredensial
           </span>
-          <span>
+          <span className="text-brand">
             {String(certifications.length).padStart(2, "0")} sertifikat
           </span>
         </div>
@@ -32,14 +32,14 @@ export async function CertificationsSection() {
         <div>
           {certifications.map((certification, index) => (
             <Reveal key={certification.name} delay={index * 0.04}>
-              <article className="group grid grid-cols-[64px_1fr] gap-4 border-b border-border py-6 transition-colors duration-300 hover:bg-foreground/[0.02] sm:grid-cols-[132px_1fr_auto] sm:items-center sm:gap-8 sm:py-7">
+              <article className="group grid grid-cols-[64px_1fr] gap-4 border-b border-border py-6 transition-colors duration-300 hover:bg-brand/[0.03] sm:grid-cols-[132px_1fr_auto] sm:items-center sm:gap-8 sm:py-7">
                 <div>
                   <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-muted-foreground">
                     <span className="text-brand">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </span>
-                  <p className="display mt-1.5 text-xl text-foreground/30 transition-colors duration-300 group-hover:text-brand sm:text-3xl">
+                  <p className="display mt-1.5 text-xl text-brand/55 transition-colors duration-300 group-hover:text-brand sm:text-3xl">
                     {formatYear(certification.issued_at)}
                   </p>
                   <p className="mt-1 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground">
@@ -65,7 +65,7 @@ export async function CertificationsSection() {
                     href={certification.credential_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="link-underline inline-flex items-center gap-1.5 justify-self-start font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground sm:justify-self-end"
+                    className="link-underline inline-flex items-center gap-1.5 justify-self-start font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-brand sm:justify-self-end"
                   >
                     Verifikasi
                     <ArrowUpRight className="size-3" />

@@ -5,7 +5,7 @@ export async function SiteFooter() {
   const profile = await getProfile();
 
   return (
-    <footer className="border-t border-border bg-background text-foreground">
+    <footer className="border-t-2 border-brand/50 bg-background text-foreground">
       <div className="container-page py-12 sm:py-16">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -17,7 +17,7 @@ export async function SiteFooter() {
 
           <a
             href="#hero"
-            className="inline-flex items-center gap-2 self-start border border-border px-3 py-2 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-300 hover:border-brand/60 hover:text-foreground sm:self-auto"
+            className="inline-flex items-center gap-2 self-start border border-border px-3 py-2 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-300 hover:border-brand/60 hover:text-brand sm:self-auto"
           >
             Kembali ke atas
             <ArrowUp className="size-3.5" />
@@ -33,7 +33,7 @@ export async function SiteFooter() {
               href={profile.github_url}
               target="_blank"
               rel="noreferrer"
-              className="link-underline transition-colors hover:text-foreground"
+              className="link-underline transition-colors hover:text-brand"
             >
               GitHub
             </a>
@@ -41,13 +41,13 @@ export async function SiteFooter() {
               href={profile.linkedin_url}
               target="_blank"
               rel="noreferrer"
-              className="link-underline transition-colors hover:text-foreground"
+              className="link-underline transition-colors hover:text-brand"
             >
               LinkedIn
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="link-underline transition-colors hover:text-foreground"
+              className="link-underline transition-colors hover:text-brand"
             >
               Email
             </a>
@@ -57,3 +57,4 @@ export async function SiteFooter() {
     </footer>
   );
 }
+

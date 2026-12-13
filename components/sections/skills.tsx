@@ -24,7 +24,10 @@ export async function SkillsSection() {
             Kelompok keahlian
           </span>
           <span>
-            {String(groups.length).padStart(2, "0")} kelompok
+            <span className="text-brand">
+              {String(groups.length).padStart(2, "0")}
+            </span>{" "}
+            kelompok
             <span className="hidden sm:inline"> · {total} teknologi</span>
           </span>
         </div>
@@ -34,7 +37,7 @@ export async function SkillsSection() {
             {groups.map((group, index) => (
               <div
                 key={group.category}
-                className="group bg-background p-5 transition-colors duration-300 hover:bg-card/50 sm:p-6"
+                className="group bg-background p-5 transition-colors duration-300 hover:bg-brand/[0.04] sm:p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="flex items-center gap-2.5 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-foreground">
@@ -44,7 +47,7 @@ export async function SkillsSection() {
                     <span className="h-px w-4 bg-border" aria-hidden />
                     {group.category}
                   </h3>
-                  <span className="font-mono text-[0.55rem] text-muted-foreground">
+                  <span className="font-mono text-[0.55rem] text-brand/70">
                     {String(group.items.length).padStart(2, "0")}
                   </span>
                 </div>
@@ -57,7 +60,7 @@ export async function SkillsSection() {
                     >
                       <span
                         aria-hidden
-                        className="size-1 shrink-0 rounded-full bg-border transition-colors duration-200 group-hover/item:bg-brand"
+                        className="size-1 shrink-0 rounded-full bg-brand/40 transition-colors duration-200 group-hover/item:bg-brand"
                       />
                       <span className="text-[0.8rem] leading-snug text-muted-foreground transition-colors duration-200 group-hover/item:text-foreground sm:text-sm">
                         {item}
