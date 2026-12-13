@@ -43,6 +43,7 @@ function mapProject(row: Row): Project {
     year: asNumber(row.year),
     featured: Boolean(row.featured),
     thumbnail_url: typeof row.thumbnail_url === "string" ? row.thumbnail_url : null,
+    gallery: asStringArray(row.gallery),
   };
 }
 

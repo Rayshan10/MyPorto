@@ -8,6 +8,7 @@ import { getProjectBySlug, getProjects } from "@/lib/data";
 import { SiteHeader } from "@/components/sections/site-header";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { ProjectCard } from "@/components/shared/project-card";
+import { ProjectGallery } from "@/components/shared/project-gallery";
 import { TechBadge } from "@/components/shared/tech-badge";
 
 type ProjectPageProps = {
@@ -118,7 +119,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </header>
 
-          <div className="grain relative mt-10 aspect-[4/3] overflow-hidden border border-border bg-muted sm:aspect-[16/9]">
+          <div className="grain relative mt-10 aspect-[4/3] overflow-hidden border border-border bg-[#0b0b0b] sm:aspect-[16/9]">
             {project.thumbnail_url ? (
               <>
                 <Image
@@ -127,7 +128,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   fill
                   priority
                   sizes="100vw"
-                  className="object-cover grayscale contrast-[1.05]"
+                  className="object-contain"
                 />
                 <span className="absolute bottom-3 left-4 font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground">
                   {project.slug} · {project.year}
@@ -180,6 +181,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </section>
             ))}
           </div>
+
+          <ProjectGallery project={project} />
 
           <div className="mt-16 border-t border-foreground/25 pt-3">
             <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">

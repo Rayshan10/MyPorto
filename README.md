@@ -59,6 +59,16 @@ IP_HASH_SECRET=
 
 With the default `onboarding@resend.dev` sender, Resend only delivers to the address that owns the account. Verify a domain and point `CONTACT_FROM_EMAIL` at it to send from your own domain.
 
+### Project screenshots
+
+Each project has a cover (`thumbnail_url`) and a gallery (`gallery`). To load a folder of screenshots at once:
+
+```bash
+node scripts/upload-project-images.mjs "<folder berisi Foto-*>"
+```
+
+The script maps `Foto-<Nama>` folders to project slugs, uses `sampul.png` as the cover, splits very tall desktop captures into 16:9 tiles, converts everything to WebP, uploads to `portfolio/projects/<slug>/`, and updates the row. It is safe to re-run; unused files are removed.
+
 ### Database
 
 1. Create a Supabase project and put its URL, anon/publishable key, and service-role/secret key in `.env.local`.

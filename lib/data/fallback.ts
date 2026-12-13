@@ -25,6 +25,7 @@ export type Project = {
   year: number;
   featured: boolean;
   thumbnail_url: string | null;
+  gallery: string[];
 };
 
 export type Experience = {
@@ -80,7 +81,7 @@ export const fallbackProjects: Project[] = [
     tech: ["Laravel 13", "PHP 8.3", "MySQL 8", "Tailwind CSS", "Chart.js", "PHPUnit"],
     repo_url: "https://github.com/Rayshan10/SiAdit",
     demo_url: null,
-    year: 2026,
+    year: 2026,    gallery: [],
     featured: true,
     thumbnail_url: null,
   },
@@ -99,7 +100,7 @@ export const fallbackProjects: Project[] = [
     tech: ["Laravel 12", "PHP 8.2", "MySQL", "Bootstrap 5", "Chart.js", "Simple QrCode", "DomPDF"],
     repo_url: "https://github.com/Rayshan10/LogiTrack",
     demo_url: null,
-    year: 2026,
+    year: 2026,    gallery: [],
     featured: true,
     thumbnail_url: null,
   },
@@ -118,7 +119,7 @@ export const fallbackProjects: Project[] = [
     tech: ["React", "Vite", "Node.js", "Express.js", "Flutter", "REST API"],
     repo_url: "https://github.com/Rayshan10/Inventra",
     demo_url: null,
-    year: 2025,
+    year: 2025,    gallery: [],
     featured: true,
     thumbnail_url: null,
   },
@@ -137,7 +138,7 @@ export const fallbackProjects: Project[] = [
     tech: ["React", "Vite", "JavaScript", "Cloudflare Tunnel"],
     repo_url: "https://github.com/Rayshan10/SnapBooth",
     demo_url: null,
-    year: 2026,
+    year: 2026,    gallery: [],
     featured: true,
     thumbnail_url: null,
   },
@@ -156,7 +157,7 @@ export const fallbackProjects: Project[] = [
     tech: ["Flutter", "Node.js", "Express.js", "MongoDB", "JWT"],
     repo_url: "https://github.com/Rayshan10/Sellora",
     demo_url: null,
-    year: 2025,
+    year: 2025,    gallery: [],
     featured: false,
     thumbnail_url: null,
   },
@@ -175,7 +176,7 @@ export const fallbackProjects: Project[] = [
     tech: ["CodeIgniter 4", "PHP", "MySQL"],
     repo_url: "https://github.com/Rayshan10/Yummy",
     demo_url: null,
-    year: 2026,
+    year: 2026,    gallery: [],
     featured: false,
     thumbnail_url: null,
   },
@@ -194,7 +195,7 @@ export const fallbackProjects: Project[] = [
     tech: ["Laravel 12", "Blade", "MySQL"],
     repo_url: "https://github.com/Rayshan10/BandungEats",
     demo_url: null,
-    year: 2026,
+    year: 2026,    gallery: [],
     featured: false,
     thumbnail_url: null,
   },
@@ -213,7 +214,7 @@ export const fallbackProjects: Project[] = [
     tech: ["PHP", "ESP32", "IoT", "Realtime"],
     repo_url: "https://github.com/Rayshan10/HydroDash",
     demo_url: null,
-    year: 2026,
+    year: 2026,    gallery: [],
     featured: false,
     thumbnail_url: null,
   },

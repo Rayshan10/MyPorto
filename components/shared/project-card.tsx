@@ -26,7 +26,7 @@ export function ProjectCard({
       href={`/projects/${project.slug}`}
       className="group flex h-full flex-col border border-border bg-card/40 transition-colors duration-300 hover:border-brand/60"
     >
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-muted">
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-[#0b0b0b]">
         {project.thumbnail_url ? (
           <>
             <Image
@@ -38,7 +38,7 @@ export function ProjectCard({
                   ? "(min-width: 1024px) 50vw, 100vw"
                   : "(min-width: 1024px) 33vw, 100vw"
               }
-              className="object-cover grayscale contrast-[1.05] transition-transform duration-500 group-hover:scale-[1.03]"
+              className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
             />
             <span className="absolute top-3 right-3 bg-background/90 px-1.5 py-0.5 font-mono text-[0.58rem] tracking-[0.1em] text-foreground">
               {project.year}
