@@ -15,7 +15,16 @@ export function ProjectSlider({ project }: { project: Project }) {
     const list = [project.thumbnail_url, ...project.gallery].filter(
       (src): src is string => Boolean(src),
     );
-    return Array.from(new Set(list));
+
+    // Urutkan berdasarkan nomor di awal nama berkas (01-, 02-, ...). Cover yang
+    // berasal dari screenshot bernomor ikut di posisinya, bukan selalu di depan.
+    const numberOf = (src: string) => {
+      const name = src.split("/").pop() ?? "";
+      const match = name.match(/^(\d+)/);
+      return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
+    };
+
+    return Array.from(new Set(list)).sort((a, b) => numberOf(a) - numberOf(b));
   }, [project.thumbnail_url, project.gallery]);
 
   const total = images.length;

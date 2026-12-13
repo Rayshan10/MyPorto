@@ -137,54 +137,57 @@ async function main() {
     if (files.length === 0) continue;
 
     const coverFile = files.find((name) => /^sampul\./i.test(name));
-    const coverHash = coverFile
-      ? createHash("sha256")
-          .update(fs.readFileSync(path.join(dir, coverFile)))
-          .digest("hex")
-      : null;
-
-    // `sampul.png` biasanya salinan salah satu screenshot; jangan tampil dua kali.
-    const galleryFiles = files.filter((name) => {
-      if (name === coverFile) return false;
-      if (!coverHash) return true;
-      const hash = createHash("sha256")
+    const hashOf = (name) =>
+      createHash("sha256")
         .update(fs.readFileSync(path.join(dir, name)))
         .digest("hex");
-      return hash !== coverHash;
-    });
+    const coverHash = coverFile ? hashOf(coverFile) : null;
+
+    // `sampul.png` biasanya salinan salah satu screenshot. Cari kembarannya
+    // agar cover memakai berkas bernomor — dengan begitu urutan foto di halaman
+    // detail tetap mengikuti nomor screenshot.
+    const coverTwin = coverFile
+      ? files.find((name) => name !== coverFile && hashOf(name) === coverHash)
+      : null;
+
+    const shotFiles = files.filter((name) => name !== coverFile);
 
     let coverUrl = null;
     const gallery = [];
     const uploaded = new Set();
 
-    for (const file of galleryFiles) {
+    for (const file of shotFiles) {
       const full = path.join(dir, file);
       const base = slugify(file);
       const parts = await tiles(full);
+      const urls = [];
 
       for (const part of parts) {
         const fileName = `${base}${part.suffix}.webp`;
-        const url = await upload(slug, fileName, part.buffer);
+        urls.push(await upload(slug, fileName, part.buffer));
         uploaded.add(fileName);
-        gallery.push(url);
+      }
+
+      if (file === coverTwin) {
+        coverUrl = urls[0];
+        gallery.push(...urls.slice(1));
+      } else {
+        gallery.push(...urls);
       }
     }
 
-    if (coverFile) {
+    if (coverFile && !coverTwin) {
+      // Sampul unik: beri awalan 00 supaya tampil paling depan.
       const full = path.join(dir, coverFile);
       const buffer = await sharp(full)
         .resize({ width: MAX_WIDTH, withoutEnlargement: true })
         .webp({ quality: QUALITY })
         .toBuffer();
-      coverUrl = await upload(slug, "cover.webp", buffer);
-      uploaded.add("cover.webp");
-    } else if (gallery.length > 0) {
+      coverUrl = await upload(slug, "00-cover.webp", buffer);
+      uploaded.add("00-cover.webp");
+    } else if (!coverFile && gallery.length > 0) {
       // Proyek tanpa sampul: potongan pertama dipakai sebagai cover.
-      const firstFile = galleryFiles[0];
-      const full = path.join(dir, firstFile);
-      const parts = await tiles(full);
-      coverUrl = await upload(slug, "cover.webp", parts[0].buffer);
-      uploaded.add("cover.webp");
+      coverUrl = gallery.shift();
     }
 
     const { error } = await supabase

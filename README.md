@@ -67,7 +67,7 @@ Each project has a cover (`thumbnail_url`) and a gallery (`gallery`). To load a 
 node scripts/upload-project-images.mjs "<folder berisi Foto-*>"
 ```
 
-The script maps `Foto-<Nama>` folders to project slugs, uses `sampul.png` as the cover, splits very tall desktop captures into 16:9 tiles, converts everything to WebP, uploads to `portfolio/projects/<slug>/`, and updates the row. It is safe to re-run; unused files are removed.
+The script maps `Foto-<Nama>` folders to project slugs, uses `sampul.png` as the cover, splits very tall desktop captures into 16:9 tiles, converts everything to WebP, uploads to `portfolio/projects/<slug>/`, and updates the row. When `sampul.png` is a copy of a numbered screenshot, the numbered file becomes the cover so the detail slider stays in numeric order. It is safe to re-run; unused files are removed.
 
 ### Database
 
