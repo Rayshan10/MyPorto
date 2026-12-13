@@ -3,6 +3,11 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { createPublicClient } from "@/lib/supabase/public";
+import {
+  contactHtml,
+  contactSubject,
+  contactText,
+} from "@/lib/email/contact-notification";
 import { contactSchema } from "@/lib/validations/contact";
 
 export type ContactState = {
@@ -95,24 +100,44 @@ export async function sendContactMessage(
   const to = process.env.CONTACT_TO_EMAIL;
 
   if (resendKey && to) {
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+    const adminUrl =
+      siteUrl && !/localhost|127\.0\.0\.1/.test(siteUrl)
+        ? `${siteUrl}/admin/messages`
+        : null;
+
+    const data = {
+      name: parsed.data.name,
+      email: parsed.data.email,
+      subject: parsed.data.subject || null,
+      message: parsed.data.message,
+      receivedAt: new Date(),
+      adminUrl,
+    };
+
     try {
       const { Resend } = await import("resend");
       const resend = new Resend(resendKey);
-      await resend.emails.send({
-        from: "Portofolio <onboarding@resend.dev>",
-        to,
-        replyTo: parsed.data.email,
-        subject: parsed.data.subject
-          ? `[Portofolio] ${parsed.data.subject}`
-          : `[Portofolio] Pesan dari ${parsed.data.name}`,
-        text: [
-          `Nama: ${parsed.data.name}`,
-          `Email: ${parsed.data.email}`,
-          `Subjek: ${parsed.data.subject || "-"}`,
-          "",
-          parsed.data.message,
-        ].join("\n"),
+      // `replyTo` membuat tombol "Balas" di inbox langsung menuju email pengirim.
+      const { data: sent, error: mailError } = await resend.emails.send({
+        from:
+          process.env.CONTACT_FROM_EMAIL ??
+          "Portofolio <onboarding@resend.dev>",
+        to: to
+          .split(",")
+          .map((address) => address.trim())
+          .filter(Boolean),
+        replyTo: data.email,
+        subject: contactSubject(data),
+        text: contactText(data),
+        html: contactHtml(data),
       });
+
+      if (mailError) {
+        console.error("Email notifikasi gagal dikirim:", mailError.message);
+      } else {
+        console.info(`Notifikasi kontak terkirim: ${sent?.id ?? "tanpa id"}`);
+      }
     } catch (mailError) {
       console.error("Email notifikasi gagal dikirim:", mailError);
     }

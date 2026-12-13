@@ -45,9 +45,19 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 RESEND_API_KEY=
 CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL="Portofolio <onboarding@resend.dev>"
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 IP_HASH_SECRET=
 ```
+
+### Contact email notifications
+
+1. Create a [Resend](https://resend.com) account using the same email address that should receive the notifications.
+2. Create an API key and put it in `RESEND_API_KEY`, then restart the dev server.
+3. `CONTACT_TO_EMAIL` holds the recipient(s), comma separated. `CONTACT_FROM_EMAIL` holds the sender.
+4. Replies from the inbox go straight to the visitor because every notification sets `replyTo` to the sender's address.
+
+With the default `onboarding@resend.dev` sender, Resend only delivers to the address that owns the account. Verify a domain and point `CONTACT_FROM_EMAIL` at it to send from your own domain.
 
 ### Database
 
