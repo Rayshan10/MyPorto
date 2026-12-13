@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -131,16 +131,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href={hrefFor("#kontak")}
-            onClick={() => {
-              if (onHome) setActive("kontak");
-            }}
-            className="hidden h-10 items-center gap-2 bg-brand px-4 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-brand-foreground transition-colors hover:bg-brand/85 lg:inline-flex"
-          >
-            <Mail className="size-3.5" />
-            Hubungi
-          </a>
           <button
             type="button"
             className="grid size-10 place-items-center rounded-lg border border-border/80 text-foreground transition-colors hover:border-brand/60 hover:text-brand lg:hidden"
