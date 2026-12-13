@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
@@ -15,11 +16,25 @@ const navLinks = [
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
 
+  // Halaman selain beranda tidak punya section untuk di-scroll-spy; sorot
+  // menu "Projects" dan arahkan semua tautan kembali ke section beranda.
+  const current = onHome ? active : "proyek";
+  const hrefFor = (hash: string) => (onHome ? hash : `/${hash}`);
+
   useEffect(() => {
+    if (!onHome) {
+      const onScroll = () => setScrolled(window.scrollY > 24);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
 
@@ -55,7 +70,7 @@ export function SiteHeader() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [onHome]);
 
   return (
     <header
@@ -87,12 +102,14 @@ export function SiteHeader() {
           aria-label="Navigasi utama"
         >
           {navLinks.map((link) => {
-            const isActive = active === link.id;
+            const isActive = current === link.id;
             return (
               <a
                 key={link.href}
-                href={link.href}
-                onClick={() => setActive(link.id)}
+                href={hrefFor(link.href)}
+                onClick={() => {
+                  if (onHome) setActive(link.id);
+                }}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
                   "relative py-1 text-[0.95rem] transition-colors duration-200",
@@ -143,14 +160,14 @@ export function SiteHeader() {
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={hrefFor(link.href)}
               onClick={() => {
                 setOpen(false);
-                setActive(link.id);
+                if (onHome) setActive(link.id);
               }}
               className={cn(
                 "border-b border-border/60 px-1 py-3.5 text-sm last:border-b-0",
-                active === link.id
+                current === link.id
                   ? "text-foreground"
                   : "text-muted-foreground",
               )}

@@ -9,11 +9,7 @@ export async function SiteFooter() {
       <div className="container-page py-12 sm:py-16">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow inline-flex items-center gap-2.5">
-              <span className="h-px w-6 bg-brand" aria-hidden />
-              Terima kasih sudah mampir
-            </p>
-            <p className="display mt-4 text-4xl sm:text-6xl lg:text-7xl">
+            <p className="display text-4xl sm:text-6xl lg:text-7xl">
               {profile.full_name}
               <span className="text-brand">.</span>
             </p>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -8,7 +7,7 @@ import { getProjectBySlug, getProjects } from "@/lib/data";
 import { SiteHeader } from "@/components/sections/site-header";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { ProjectCard } from "@/components/shared/project-card";
-import { ProjectGallery } from "@/components/shared/project-gallery";
+import { ProjectSlider } from "@/components/shared/project-slider";
 import { TechBadge } from "@/components/shared/tech-badge";
 
 type ProjectPageProps = {
@@ -63,7 +62,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <>
       <SiteHeader />
       <main className="flex-1">
-        <article className="container-page py-10 sm:py-14">
+        <article className="container-page pt-28 pb-10 sm:pt-32 sm:pb-14">
           <Link
             href="/#proyek"
             className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
@@ -119,51 +118,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </header>
 
-          <div className="grain relative mt-10 aspect-[4/3] overflow-hidden border border-border bg-[#0b0b0b] sm:aspect-[16/9]">
-            {project.thumbnail_url ? (
-              <>
-                <Image
-                  src={project.thumbnail_url}
-                  alt={`Tangkapan layar ${project.title}`}
-                  fill
-                  priority
-                  unoptimized
-                  className="object-contain"
-                />
-                <span className="absolute bottom-3 left-4 font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground">
-                  {project.slug} · {project.year}
-                </span>
-              </>
-            ) : (
-              <>
-                <div
-                  aria-hidden
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)",
-                    backgroundSize: "56px 56px",
-                  }}
-                />
-
-                <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8">
-                  <div className="flex items-center justify-between font-mono text-[0.55rem] uppercase tracking-[0.2em] text-foreground/45">
-                    <span>Fig. 01 — Sampul proyek</span>
-                    <span>{project.year}</span>
-                  </div>
-
-                  <p className="display max-w-3xl text-3xl text-foreground/70 sm:text-5xl lg:text-6xl">
-                    {project.title}
-                  </p>
-
-                  <div className="flex items-center justify-between font-mono text-[0.55rem] uppercase tracking-[0.2em] text-foreground/45">
-                    <span>{project.role}</span>
-                    <span>{project.slug}</span>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
+          <ProjectSlider project={project} />
 
           <div className="mt-12 grid gap-8 border-t border-foreground/25 pt-8 md:grid-cols-3 md:gap-10">
             {sections.map((section) => (
@@ -181,8 +136,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </section>
             ))}
           </div>
-
-          <ProjectGallery project={project} />
 
           <div className="mt-16 border-t border-foreground/25 pt-3">
             <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
