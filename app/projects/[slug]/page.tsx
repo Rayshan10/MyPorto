@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/shared/brand-icons";
 import { getProjectBySlug, getProjects } from "@/lib/data";
 import { SiteHeader } from "@/components/sections/site-header";
-import { SiteFooter } from "@/components/sections/site-footer";
 import { ProjectCard } from "@/components/shared/project-card";
 import { ProjectSlider } from "@/components/shared/project-slider";
 import { TechBadge } from "@/components/shared/tech-badge";
@@ -91,34 +90,34 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <TechBadge key={tech}>{tech}</TechBadge>
               ))}
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              {project.repo_url ? (
-                <a
-                  href={project.repo_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-9 items-center gap-2 border border-border px-3.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] transition-colors hover:bg-muted"
-                >
-                  <GithubIcon className="size-3.5" />
-                  Repository
-                </a>
-              ) : null}
-              {project.demo_url ? (
-                <a
-                  href={project.demo_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-9 items-center gap-2 bg-primary px-3.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-primary-foreground transition-colors hover:bg-foreground/80"
-                >
-                  Live Demo
-                  <ArrowUpRight className="size-3.5" />
-                </a>
-              ) : null}
-            </div>
           </header>
 
           <ProjectSlider project={project} />
+
+          <div className="mx-auto mt-5 flex max-w-5xl flex-wrap justify-center gap-3">
+            {project.repo_url ? (
+              <a
+                href={project.repo_url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 items-center gap-2 bg-brand px-6 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-brand-foreground transition-colors hover:bg-brand/85"
+              >
+                <GithubIcon className="size-3.5" />
+                Repository
+              </a>
+            ) : null}
+            {project.demo_url ? (
+              <a
+                href={project.demo_url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 items-center gap-2 border border-border px-6 font-mono text-[0.62rem] uppercase tracking-[0.14em] transition-colors hover:border-brand/60 hover:text-brand"
+              >
+                Live Demo
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            ) : null}
+          </div>
 
           <div className="mt-12 grid gap-8 border-t border-foreground/25 pt-8 md:grid-cols-3 md:gap-10">
             {sections.map((section) => (
@@ -151,7 +150,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
         </article>
       </main>
-      <SiteFooter />
     </>
   );
 }

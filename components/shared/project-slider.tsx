@@ -84,9 +84,9 @@ export function ProjectSlider({ project }: { project: Project }) {
 
   if (total === 0) {
     return (
-      <div className="mt-10 max-w-5xl">
+      <div className="mx-auto mt-10 max-w-5xl">
         <div
-          className="grain relative aspect-[4/3] overflow-hidden border border-border bg-[#0b0b0b] sm:aspect-[16/9]"
+          className="grain relative aspect-[4/3] overflow-hidden border border-brand bg-[#0b0b0b] sm:aspect-[16/9]"
           aria-hidden
         >
           <div
@@ -110,7 +110,7 @@ export function ProjectSlider({ project }: { project: Project }) {
   const current = images[index];
 
   return (
-    <div className="mt-10 max-w-5xl">
+    <div className="mx-auto mt-10 max-w-5xl">
       <div
         ref={frameRef}
         role="group"
@@ -118,7 +118,7 @@ export function ProjectSlider({ project }: { project: Project }) {
         aria-label={`Tangkapan layar ${project.title}`}
         tabIndex={0}
         onKeyDown={onKeyDown}
-        className="group/slider relative select-none overflow-hidden border border-border bg-[#0b0b0b] outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="group/slider relative select-none overflow-hidden border border-brand bg-[#0b0b0b] outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <div className="grain relative aspect-[4/3] sm:aspect-[16/9]">
           <Image
@@ -155,7 +155,7 @@ export function ProjectSlider({ project }: { project: Project }) {
         ) : null}
       </div>
 
-      <div className="flex items-center justify-between gap-4 border border-t-0 border-border px-3 py-2.5">
+      <div className="flex items-center justify-between gap-4 border-x border-b border-brand px-3 py-2.5">
         <span className="hidden font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground sm:inline">
           {project.slug} · {project.year}
         </span>
