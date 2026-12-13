@@ -33,11 +33,7 @@ export function ProjectCard({
               src={project.thumbnail_url}
               alt={`Tangkapan layar ${project.title}`}
               fill
-              sizes={
-                featured
-                  ? "(min-width: 1024px) 50vw, 100vw"
-                  : "(min-width: 1024px) 33vw, 100vw"
-              }
+              unoptimized
               className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
             />
             <span className="absolute top-3 right-3 bg-background/90 px-1.5 py-0.5 font-mono text-[0.58rem] tracking-[0.1em] text-foreground">

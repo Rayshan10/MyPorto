@@ -46,7 +46,7 @@ const supabase = createClient(
 
 const BUCKET = "portfolio";
 const MAX_WIDTH = 1600;
-const QUALITY = 82;
+const QUALITY = 92;
 
 function slugify(name) {
   return name

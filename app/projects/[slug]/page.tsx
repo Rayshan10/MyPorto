@@ -127,7 +127,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   alt={`Tangkapan layar ${project.title}`}
                   fill
                   priority
-                  sizes="100vw"
+                  unoptimized
                   className="object-contain"
                 />
                 <span className="absolute bottom-3 left-4 font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground">
