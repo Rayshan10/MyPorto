@@ -251,7 +251,7 @@ export function ExperienceDetail({
                   </div>
 
                   {total > 1 ? (
-                    <div className="mt-2 flex gap-2">
+                    <div className="mt-2 flex flex-wrap gap-2">
                       {photos.map((src, thumbIndex) => (
                         <button
                           key={src}
