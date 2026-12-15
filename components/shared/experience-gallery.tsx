@@ -129,8 +129,10 @@ export function ExperienceGallery({
                         className="object-contain"
                       />
                       {isLast && remaining > 0 ? (
-                        <span className="absolute inset-0 grid place-items-center bg-black/70 font-mono text-sm tracking-[0.12em] text-brand">
-                          +{remaining}
+                        <span className="absolute inset-0 grid place-items-center bg-black/70">
+                          <span className="border border-brand/60 bg-black/70 px-2 py-1 font-mono text-[0.65rem] tracking-[0.12em] text-brand">
+                            +{remaining}
+                          </span>
                         </span>
                       ) : null}
                     </button>
