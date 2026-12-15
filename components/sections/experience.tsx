@@ -1,7 +1,7 @@
 import { getExperiences } from "@/lib/data";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { ExperienceCard } from "@/components/shared/experience-card";
+import { ExperienceEntry } from "@/components/shared/experience-entry";
 
 export async function ExperienceSection() {
   const experiences = await getExperiences();
@@ -18,14 +18,10 @@ export async function ExperienceSection() {
           />
         </Reveal>
 
-        <div className="mt-12 grid items-start gap-5 md:grid-cols-2">
+        <div className="mt-12 border-t border-foreground/25">
           {experiences.map((experience, index) => (
-            <Reveal
-              key={experience.company}
-              delay={index * 0.06}
-              className="h-full"
-            >
-              <ExperienceCard experience={experience} />
+            <Reveal key={experience.company} delay={index * 0.06}>
+              <ExperienceEntry experience={experience} index={index} />
             </Reveal>
           ))}
         </div>

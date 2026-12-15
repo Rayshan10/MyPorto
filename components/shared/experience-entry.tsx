@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   CalendarDays,
   Maximize2,
   X,
@@ -18,10 +19,12 @@ function pad(value: number) {
   return String(value).padStart(2, "0");
 }
 
-export function ExperienceCard({
+export function ExperienceEntry({
   experience,
+  index,
 }: {
   experience: Experience;
+  index: number;
 }) {
   const [open, setOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -31,7 +34,6 @@ export function ExperienceCard({
   const photos = experience.photos;
   const total = photos.length;
   const hasDetail = experience.detail.length > 0;
-  const cover = photos[0];
 
   const close = useCallback(() => setOpen(false), []);
   const step = useCallback(
@@ -103,7 +105,7 @@ export function ExperienceCard({
                   alt={`${experience.role} — dokumentasi ${photoIndex + 1}`}
                   fill
                   unoptimized
-                  sizes="(min-width: 1024px) 960px, 100vw"
+                  sizes="(min-width: 1024px) 896px, 100vw"
                   className="object-contain p-2 sm:p-4"
                 />
 
@@ -132,10 +134,20 @@ export function ExperienceCard({
                   {pad(photoIndex + 1)}
                   <span className="text-white/45"> / {pad(total)}</span>
                 </span>
+
+                <a
+                  href={photos[photoIndex]}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Buka foto ukuran penuh"
+                  className="absolute top-2 left-2 grid size-8 place-items-center border border-white/15 bg-black/70 text-white/60 backdrop-blur-sm transition-colors hover:border-brand hover:text-brand"
+                >
+                  <Maximize2 className="size-3.5" />
+                </a>
               </div>
 
-              <div className="flex items-center justify-between gap-3 px-3 py-2.5 sm:px-4">
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
+              {total > 1 ? (
+                <div className="flex flex-wrap justify-center gap-2 px-3 py-3">
                   {photos.map((src, thumbIndex) => (
                     <button
                       key={src}
@@ -160,17 +172,7 @@ export function ExperienceCard({
                     </button>
                   ))}
                 </div>
-
-                <a
-                  href={photos[photoIndex]}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-white/45 transition-colors hover:text-brand"
-                >
-                  <span className="hidden sm:inline">Ukuran penuh</span>
-                  <Maximize2 className="size-3" />
-                </a>
-              </div>
+              ) : null}
             </div>
           ) : null}
 
@@ -280,91 +282,113 @@ export function ExperienceCard({
 
   return (
     <>
-      <article className="group flex h-full flex-col border border-foreground/12 bg-[#141414] transition-[transform,border-color,background-color] duration-500 ease-out hover:-translate-y-1 hover:border-brand/45 hover:bg-[#181818] focus-within:border-brand/45 md:hover:scale-[1.012]">
-        {cover ? (
-          <button
-            type="button"
-            onClick={openDialog}
-            aria-label={`Lihat detail ${experience.role}`}
-            className="relative block aspect-[16/10] w-full overflow-hidden border-b border-foreground/12 bg-[#0b0b0b]"
-          >
-            <Image
-              src={cover}
-              alt={`${experience.role} — ${experience.company}`}
-              fill
-              unoptimized
-              sizes="(min-width: 768px) 620px, 100vw"
-              className="object-contain transition-[filter] duration-500 group-hover:brightness-110"
-            />
-            <span className="absolute right-3 bottom-3 border border-white/15 bg-black/70 px-2 py-1 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-brand backdrop-blur-sm">
-              {pad(total)} foto
-            </span>
-          </button>
-        ) : null}
+      <article className="group relative border-b border-border py-10 pl-7 transition-colors duration-300 hover:bg-white/[0.015] md:grid md:grid-cols-[210px_1fr] md:gap-12 md:pl-10">
+        {/* Garis waktu */}
+        <span
+          aria-hidden
+          className="absolute inset-y-10 left-0 w-px bg-brand/25 transition-colors duration-300 group-hover:bg-brand"
+        />
+        <span
+          aria-hidden
+          className="absolute top-10 left-0 size-2 -translate-x-1/2 -translate-y-1/2 border border-brand/60 bg-background transition-colors duration-300 group-hover:border-brand group-hover:bg-brand"
+        />
 
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 border border-foreground/15 px-2 py-1 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-muted-foreground">
-              <CalendarDays className="size-3" />
-              {formatRange(experience.start_date, experience.end_date)}
-            </span>
-            <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-brand">
-              {experience.employment_type}
-            </span>
+        {/* Rel meta */}
+        <div className="flex flex-col gap-5">
+          <div className="flex items-baseline gap-3 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="text-brand">{pad(index + 1)}</span>
+            <span className="h-px w-6 bg-border" aria-hidden />
+            <span>{experience.employment_type}</span>
           </div>
 
-          <h3 className="display mt-4 text-2xl text-foreground sm:text-[1.7rem]">
-            {experience.role}
-          </h3>
-          <p className="mt-1.5 text-sm font-medium text-foreground/85">
-            {experience.company}
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-brand">
+            {formatRange(experience.start_date, experience.end_date)}
           </p>
 
-          {experience.description ? (
-            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-              {experience.description}
-            </p>
+          <p className="inline-flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-muted-foreground">
+            <span aria-hidden className="size-1 rounded-full bg-brand/70" />
+            {experience.location}
+          </p>
+        </div>
+
+        {/* Isi */}
+        <div className="min-w-0">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <h3 className="display text-2xl sm:text-3xl">
+                {experience.role}
+              </h3>
+              <p className="mt-2 text-sm font-medium text-foreground">
+                {experience.company}
+              </p>
+            </div>
+
+            <span className="hidden shrink-0 items-center gap-2 pt-1 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors group-hover:text-brand sm:inline-flex">
+              Lihat detail
+              <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
+          </div>
+
+          <p className="prose-copy mt-4 max-w-2xl">{experience.description}</p>
+
+          {experience.metrics.length > 0 ? (
+            <ul className="mt-6 grid grid-cols-3 gap-x-4 gap-y-4 border-y border-foreground/15 py-3.5 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-7 sm:gap-y-3">
+              {experience.metrics.map((metric) => (
+                <li
+                  key={`${metric.label}-${metric.value}`}
+                  className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-2"
+                >
+                  <span className="display text-xl text-brand tabular-nums sm:text-2xl">
+                    {metric.value}
+                  </span>
+                  <span className="font-mono text-[0.55rem] leading-tight uppercase tracking-[0.14em] text-muted-foreground">
+                    {metric.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
           ) : null}
 
-          <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out md:grid-rows-[0fr] md:group-focus-within:grid-rows-[1fr] md:group-hover:grid-rows-[1fr]">
-            <div className="overflow-hidden">
-              {experience.metrics.length > 0 ? (
-                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-foreground/10 pt-4">
-                  {experience.metrics.map((metric) => (
-                    <li
-                      key={`${metric.label}-${metric.value}`}
-                      className="flex items-baseline gap-1.5"
-                    >
-                      <span className="display text-lg text-brand tabular-nums">
-                        {metric.value}
-                      </span>
-                      <span className="font-mono text-[0.52rem] uppercase tracking-[0.12em] text-muted-foreground">
-                        {metric.label}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          </div>
+          {total > 0 ? (
+            <div className="mt-7 max-w-3xl">
+              <div className="flex items-center justify-between gap-4 border-b border-foreground/15 pb-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
+                <span className="inline-flex items-center gap-2.5">
+                  <span aria-hidden className="h-px w-6 bg-brand" />
+                  Dokumentasi
+                </span>
+                <span className="text-brand">({pad(total)})</span>
+              </div>
 
-          <div className="mt-auto flex flex-col items-start gap-3 pt-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex flex-wrap gap-1.5">
-              {experience.tech.map((tech) => (
-                <TechBadge key={tech}>{tech}</TechBadge>
-              ))}
+              <div className="relative mt-3 aspect-[3/2] w-full overflow-hidden border border-border bg-[#0b0b0b] transition-colors duration-300 group-hover:border-brand/60">
+                <Image
+                  src={photos[0]}
+                  alt={`${experience.role} — dokumentasi`}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 1024px) 768px, 100vw"
+                  className="object-contain"
+                />
+                <span className="absolute right-3 bottom-3 border border-white/15 bg-black/75 px-2.5 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-foreground/80 backdrop-blur-sm transition-colors duration-300 group-hover:border-brand/60 group-hover:text-brand">
+                  Lihat {pad(total)} foto
+                </span>
+              </div>
             </div>
+          ) : null}
 
-            <button
-              type="button"
-              onClick={openDialog}
-              className="group/cta inline-flex shrink-0 items-center gap-2 py-1 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-foreground/70 transition-colors group-hover:text-brand hover:text-brand"
-            >
-              Lihat detail
-              <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5" />
-            </button>
+          <div className="mt-6 flex flex-wrap gap-1.5">
+            {experience.tech.map((tech) => (
+              <TechBadge key={tech}>{tech}</TechBadge>
+            ))}
           </div>
         </div>
+
+        {/* Seluruh badan entri bisa diklik. */}
+        <button
+          type="button"
+          onClick={openDialog}
+          aria-label={`Lihat detail ${experience.role} di ${experience.company}`}
+          className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
+        />
       </article>
 
       {open ? createPortal(dialog, document.body) : null}
