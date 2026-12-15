@@ -87,7 +87,7 @@ export async function Hero() {
               </p>
 
               <p className="mt-[clamp(0.5rem,4.2vh,2.6rem)] max-w-[545px] text-[clamp(0.95rem,min(1.3vw,2.3vh),1.35rem)] leading-[1.5] text-muted-foreground">
-                An Informatics Engineering student who is passionate about
+                An Informatics Engineering Graduate who is passionate about
                 building web applications and exploring modern technologies.
               </p>
             </Reveal>
