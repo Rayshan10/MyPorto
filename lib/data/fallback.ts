@@ -11,7 +11,7 @@ export type Profile = {
   availability: string;
 };
 
-export type ProjectMetric = {
+export type Metric = {
   value: string;
   label: string;
 };
@@ -31,7 +31,7 @@ export type Project = {
   featured: boolean;
   thumbnail_url: string | null;
   gallery: string[];
-  metrics: ProjectMetric[];
+  metrics: Metric[];
 };
 
 export type Experience = {
@@ -44,6 +44,8 @@ export type Experience = {
   description: string;
   highlights: string[];
   tech: string[];
+  photos: string[];
+  metrics: Metric[];
 };
 
 export type SkillGroup = {
@@ -276,6 +278,15 @@ export const fallbackExperiences: Experience[] = [
       "Menutup pekerjaan dengan 59 test otomatis, termasuk regresi untuk tanggal nol dan double-claim.",
     ],
     tech: ["Laravel 13", "PHP 8.3", "MySQL", "PHPUnit"],
+    photos: [
+      "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/experiences/magang/01-tim-tpu.webp",
+      "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/experiences/magang/02-kantor.webp",
+    ],
+    metrics: [
+      { value: "47.000", label: "Baris data diaudit" },
+      { value: "19–21 dtk", label: "Waktu audit" },
+      { value: "59", label: "Test otomatis" },
+    ],
   },
   {
     company: "HIMATIF Universitas Logistik dan Bisnis Internasional",
@@ -292,6 +303,19 @@ export const fallbackExperiences: Experience[] = [
       "Menjalin kolaborasi dengan himpunan di dalam dan luar kampus.",
     ],
     tech: ["Leadership", "Project Management", "Public Relations"],
+    photos: [
+      "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/experiences/himatif/01-kelompok.webp",
+      "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/experiences/himatif/02-kebersamaan.webp",
+      "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/experiences/himatif/03-sambutan.webp",
+      "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/experiences/himatif/04-upacara.webp",
+      "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/experiences/himatif/05-penyerahan-sk.webp",
+      "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/experiences/himatif/06-potret.webp",
+    ],
+    metrics: [
+      { value: "47", label: "Pengurus" },
+      { value: "6", label: "Departemen" },
+      { value: "21", label: "Program kerja" },
+    ],
   },
 ];
 

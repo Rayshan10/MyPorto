@@ -40,6 +40,7 @@ export const experienceSchema = z.object({
   description: z.string().trim().default(""),
   highlights: z.string().trim().default(""),
   tech: z.string().trim().default(""),
+  metrics: z.string().trim().default(""),
   sort_order: z.coerce.number().int().default(0),
 });
 

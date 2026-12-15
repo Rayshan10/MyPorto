@@ -3,6 +3,7 @@ import { formatRange } from "@/lib/format";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { TechBadge } from "@/components/shared/tech-badge";
+import { ExperienceGallery } from "@/components/shared/experience-gallery";
 
 export async function ExperienceSection() {
   const experiences = await getExperiences();
@@ -57,7 +58,7 @@ export async function ExperienceSection() {
                 </div>
 
                 {/* Isi */}
-                <div>
+                <div className="min-w-0">
                   <h3 className="display text-2xl sm:text-3xl">
                     {experience.role}
                   </h3>
@@ -67,6 +68,24 @@ export async function ExperienceSection() {
                   <p className="prose-copy mt-4 max-w-2xl">
                     {experience.description}
                   </p>
+
+                  {experience.metrics.length > 0 ? (
+                    <ul className="mt-6 flex flex-wrap items-baseline gap-x-7 gap-y-3 border-y border-foreground/15 py-3.5">
+                      {experience.metrics.map((metric) => (
+                        <li
+                          key={`${metric.label}-${metric.value}`}
+                          className="flex items-baseline gap-2"
+                        >
+                          <span className="display text-xl text-brand tabular-nums sm:text-2xl">
+                            {metric.value}
+                          </span>
+                          <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-muted-foreground">
+                            {metric.label}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
 
                   <ul className="mt-5 grid gap-2.5">
                     {experience.highlights.map((highlight) => (
@@ -88,6 +107,15 @@ export async function ExperienceSection() {
                       <TechBadge key={tech}>{tech}</TechBadge>
                     ))}
                   </div>
+
+                  {experience.photos.length > 0 ? (
+                    <div className="mt-8 max-w-3xl">
+                      <ExperienceGallery
+                        photos={experience.photos}
+                        label={`${experience.role} — ${experience.company}`}
+                      />
+                    </div>
+                  ) : null}
                 </div>
               </article>
             </Reveal>

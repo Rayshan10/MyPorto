@@ -7,9 +7,9 @@ import {
   fallbackSkills,
   type Certification,
   type Experience,
+  type Metric,
   type Profile,
   type Project,
-  type ProjectMetric,
   type SkillGroup,
 } from "@/lib/data/fallback";
 
@@ -29,7 +29,7 @@ function asNumber(value: unknown, fallback = 0): number {
   return typeof value === "number" ? value : fallback;
 }
 
-function asMetrics(value: unknown): ProjectMetric[] {
+function asMetrics(value: unknown): Metric[] {
   if (!Array.isArray(value)) return [];
 
   return value.flatMap((item) => {
@@ -88,6 +88,8 @@ function mapExperience(row: Row): Experience {
     description: asString(row.description),
     highlights: asStringArray(row.highlights),
     tech: asStringArray(row.tech),
+    photos: asStringArray(row.photos),
+    metrics: asMetrics(row.metrics),
   };
 }
 

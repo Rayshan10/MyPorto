@@ -72,6 +72,12 @@ export default async function AdminExperiencesPage({
                   description: editing.description ?? "",
                   highlights: editing.highlights ?? [],
                   tech: editing.tech ?? [],
+                  metrics: (
+                    (editing.metrics ?? []) as { value: string; label: string }[]
+                  )
+                    .map((metric) => `${metric.value} | ${metric.label}`)
+                    .join("\n"),
+                  photos: (editing.photos ?? []) as string[],
                   sort_order: editing.sort_order ?? 0,
                 }
               : undefined

@@ -28,6 +28,34 @@ function splitList(value: string, separator: "comma" | "newline") {
     .filter(Boolean);
 }
 
+/** Satu metrik per baris dengan format "nilai | label". */
+function parseMetrics(value: string) {
+  return value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [metricValue, ...labelParts] = line.split("|");
+      return {
+        value: (metricValue ?? "").trim(),
+        label: labelParts.join("|").trim(),
+      };
+    })
+    .filter((metric) => metric.value && metric.label);
+}
+
+function folderSlug(value: string) {
+  const slug = value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+
+  return slug || "pengalaman";
+}
+
 function revalidateContent() {
   revalidatePath("/");
   revalidatePath("/admin");
@@ -54,6 +82,7 @@ export async function saveExperience(
     description: formData.get("description"),
     highlights: formData.get("highlights"),
     tech: formData.get("tech"),
+    metrics: formData.get("metrics"),
     sort_order: formData.get("sort_order") ?? 0,
   });
 
@@ -61,6 +90,41 @@ export async function saveExperience(
     return {
       error: parsed.error.issues[0]?.message ?? "Periksa kembali isian formulir.",
     };
+  }
+
+  const removedPhotos = new Set(
+    formData.getAll("remove_photos").map((item) => String(item)),
+  );
+  const photos = formData
+    .getAll("photos_current")
+    .map((item) => String(item))
+    .filter((url) => url && !removedPhotos.has(url));
+
+  const uploads = formData
+    .getAll("photo_files")
+    .filter((item): item is File => item instanceof File && item.size > 0);
+
+  for (const file of uploads) {
+    if (!file.type.startsWith("image/")) {
+      return { error: `Berkas ${file.name} bukan gambar.` };
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      return { error: `Foto ${file.name} lebih dari 5 MB.` };
+    }
+
+    const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+    const objectPath = `experiences/${folderSlug(parsed.data.company)}/${crypto.randomUUID()}.${extension}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from("portfolio")
+      .upload(objectPath, file, { contentType: file.type });
+
+    if (uploadError) {
+      return { error: `Upload foto gagal: ${uploadError.message}` };
+    }
+
+    const { data } = supabase.storage.from("portfolio").getPublicUrl(objectPath);
+    photos.push(data.publicUrl);
   }
 
   const payload = {
@@ -73,12 +137,25 @@ export async function saveExperience(
     description: parsed.data.description || null,
     highlights: splitList(parsed.data.highlights, "newline"),
     tech: splitList(parsed.data.tech, "comma"),
+    photos,
+    metrics: parseMetrics(parsed.data.metrics),
     sort_order: parsed.data.sort_order,
   };
 
-  const { error } = id
-    ? await supabase.from("experiences").update(payload).eq("id", id)
-    : await supabase.from("experiences").insert(payload);
+  const save = (data: typeof payload) =>
+    id
+      ? supabase.from("experiences").update(data).eq("id", id)
+      : supabase.from("experiences").insert(data);
+
+  let { error } = await save(payload);
+
+  // Kolom photos/metrics belum ada bila migrasi 0003 belum dijalankan.
+  if (error?.code === "PGRST204") {
+    const withoutNewColumns = { ...payload };
+    delete (withoutNewColumns as { photos?: unknown }).photos;
+    delete (withoutNewColumns as { metrics?: unknown }).metrics;
+    ({ error } = await save(withoutNewColumns));
+  }
 
   if (error) return { error: error.message };
 

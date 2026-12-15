@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { saveExperience } from "@/lib/actions/content";
@@ -21,6 +22,8 @@ export type ExperienceFormValues = {
   description: string;
   highlights: string[];
   tech: string[];
+  metrics: string;
+  photos: string[];
   sort_order: number;
 };
 
@@ -148,7 +151,76 @@ export function ExperienceForm({
               defaultValue={experience?.sort_order ?? 0}
             />
           </Field>
+
+          <div className="sm:col-span-2">
+            <Field
+              label="Metrik dampak"
+              htmlFor="metrics"
+              hint='Satu metrik per baris dengan format "nilai | label". Tampil sebagai angka merah di bagian pengalaman.'
+            >
+              <Textarea
+                id="metrics"
+                name="metrics"
+                rows={3}
+                defaultValue={experience?.metrics}
+                placeholder={"47.000 | Baris data diaudit\n59 | Test otomatis"}
+              />
+            </Field>
+          </div>
         </div>
+      </div>
+
+      <div className="rounded-xl border border-border bg-card p-5">
+        <h2 className="mb-4 text-sm font-semibold">Dokumentasi</h2>
+
+        {experience && experience.photos.length > 0 ? (
+          <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {experience.photos.map((url) => (
+              <label
+                key={url}
+                className="overflow-hidden rounded-lg border border-border bg-background"
+              >
+                <input type="hidden" name="photos_current" value={url} />
+                <Image
+                  src={url}
+                  alt=""
+                  width={320}
+                  height={240}
+                  unoptimized
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <span className="flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    name="remove_photos"
+                    value={url}
+                    className="size-3.5"
+                  />
+                  Hapus
+                </span>
+              </label>
+            ))}
+          </div>
+        ) : (
+          <p className="mb-4 text-sm text-muted-foreground">
+            Belum ada foto dokumentasi.
+          </p>
+        )}
+
+        <Field
+          label="Tambah foto"
+          htmlFor="photo_files"
+          hint="Bisa pilih beberapa sekaligus. Maksimal 5 MB per foto."
+        >
+          <input
+            id="photo_files"
+            name="photo_files"
+            type="file"
+            accept="image/*"
+            multiple
+            className="block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1 file:text-sm"
+          />
+        </Field>
       </div>
 
       <div className="flex justify-end">
