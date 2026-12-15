@@ -21,6 +21,7 @@ export type ProjectFormValues = {
   outcome: string;
   role: string;
   tech: string[];
+  metrics: string;
   repo_url: string;
   demo_url: string;
   year: number;
@@ -204,6 +205,20 @@ export function ProjectForm({
               rows={3}
               defaultValue={project?.outcome}
               placeholder="Angka atau dampak yang terukur."
+            />
+          </Field>
+
+          <Field
+            label="Metrik hasil"
+            htmlFor="metrics"
+            hint='Satu metrik per baris dengan format "nilai | label". Tampil sebagai angka besar di halaman detail.'
+          >
+            <Textarea
+              id="metrics"
+              name="metrics"
+              rows={4}
+              defaultValue={project?.metrics}
+              placeholder={"47.000 | Baris data diaudit\n19–21 dtk | Waktu audit"}
             />
           </Field>
         </div>

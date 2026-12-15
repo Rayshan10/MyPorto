@@ -9,6 +9,7 @@ import {
   type Experience,
   type Profile,
   type Project,
+  type ProjectMetric,
   type SkillGroup,
 } from "@/lib/data/fallback";
 
@@ -28,6 +29,19 @@ function asNumber(value: unknown, fallback = 0): number {
   return typeof value === "number" ? value : fallback;
 }
 
+function asMetrics(value: unknown): ProjectMetric[] {
+  if (!Array.isArray(value)) return [];
+
+  return value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const row = item as Row;
+    const metricValue = asString(row.value).trim();
+    const label = asString(row.label).trim();
+    if (!metricValue || !label) return [];
+    return [{ value: metricValue, label }];
+  });
+}
+
 function mapProject(row: Row): Project {
   return {
     slug: asString(row.slug),
@@ -44,6 +58,7 @@ function mapProject(row: Row): Project {
     featured: Boolean(row.featured),
     thumbnail_url: typeof row.thumbnail_url === "string" ? row.thumbnail_url : null,
     gallery: asStringArray(row.gallery),
+    metrics: asMetrics(row.metrics),
   };
 }
 

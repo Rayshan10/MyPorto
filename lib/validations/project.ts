@@ -19,6 +19,7 @@ export const projectSchema = z.object({
   outcome: z.string().trim().default(""),
   role: z.string().trim().default(""),
   tech: z.string().trim().default(""),
+  metrics: z.string().trim().default(""),
   repo_url: optionalUrl,
   demo_url: optionalUrl,
   year: z.coerce.number().int().min(2000).max(2100),

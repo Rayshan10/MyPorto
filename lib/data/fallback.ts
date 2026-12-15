@@ -11,6 +11,11 @@ export type Profile = {
   availability: string;
 };
 
+export type ProjectMetric = {
+  value: string;
+  label: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -26,6 +31,7 @@ export type Project = {
   featured: boolean;
   thumbnail_url: string | null;
   gallery: string[];
+  metrics: ProjectMetric[];
 };
 
 export type Experience = {
@@ -81,9 +87,16 @@ export const fallbackProjects: Project[] = [
     tech: ["Laravel 13", "PHP 8.3", "MySQL 8", "Tailwind CSS", "Chart.js", "PHPUnit"],
     repo_url: "https://github.com/Rayshan10/SiAdit",
     demo_url: null,
-    year: 2026,    gallery: [],
+    year: 2026,
     featured: true,
     thumbnail_url: null,
+    gallery: [],
+    metrics: [
+      { value: "47.000", label: "Baris data diaudit" },
+      { value: "19–21 dtk", label: "Waktu audit" },
+      { value: "88,5%", label: "Pasangan pasti" },
+      { value: "59", label: "Test otomatis" },
+    ],
   },
   {
     slug: "logitrack",
@@ -100,9 +113,16 @@ export const fallbackProjects: Project[] = [
     tech: ["Laravel 12", "PHP 8.2", "MySQL", "Bootstrap 5", "Chart.js", "Simple QrCode", "DomPDF"],
     repo_url: "https://github.com/Rayshan10/LogiTrack",
     demo_url: null,
-    year: 2026,    gallery: [],
+    year: 2026,
     featured: true,
     thumbnail_url: null,
+    gallery: [],
+    metrics: [
+      { value: "3", label: "Kriteria SAW" },
+      { value: "40%", label: "Bobot urgensi" },
+      { value: "35%", label: "Bobot lama simpan" },
+      { value: "25%", label: "Bobot keterlambatan" },
+    ],
   },
   {
     slug: "inventra",
@@ -119,9 +139,15 @@ export const fallbackProjects: Project[] = [
     tech: ["React", "Vite", "Node.js", "Express.js", "Flutter", "REST API"],
     repo_url: "https://github.com/Rayshan10/Inventra",
     demo_url: null,
-    year: 2025,    gallery: [],
+    year: 2025,
     featured: true,
     thumbnail_url: null,
+    gallery: [],
+    metrics: [
+      { value: "3", label: "Komponen aplikasi" },
+      { value: "2", label: "Platform: web & mobile" },
+      { value: "1", label: "Sumber data" },
+    ],
   },
   {
     slug: "snapbooth",
@@ -138,9 +164,15 @@ export const fallbackProjects: Project[] = [
     tech: ["React", "Vite", "JavaScript", "Cloudflare Tunnel"],
     repo_url: "https://github.com/Rayshan10/SnapBooth",
     demo_url: null,
-    year: 2026,    gallery: [],
+    year: 2026,
     featured: true,
     thumbnail_url: null,
+    gallery: [],
+    metrics: [
+      { value: "0", label: "Operator dibutuhkan" },
+      { value: "5", label: "Tahap alur mandiri" },
+      { value: "3", label: "Modul panel admin" },
+    ],
   },
   {
     slug: "sellora",
@@ -157,9 +189,11 @@ export const fallbackProjects: Project[] = [
     tech: ["Flutter", "Node.js", "Express.js", "MongoDB", "JWT"],
     repo_url: "https://github.com/Rayshan10/Sellora",
     demo_url: null,
-    year: 2025,    gallery: [],
+    year: 2025,
     featured: false,
     thumbnail_url: null,
+    gallery: [],
+    metrics: [],
   },
   {
     slug: "yummy",
@@ -176,9 +210,11 @@ export const fallbackProjects: Project[] = [
     tech: ["CodeIgniter 4", "PHP", "MySQL"],
     repo_url: "https://github.com/Rayshan10/Yummy",
     demo_url: null,
-    year: 2026,    gallery: [],
+    year: 2026,
     featured: false,
     thumbnail_url: null,
+    gallery: [],
+    metrics: [],
   },
   {
     slug: "bandungeats",
@@ -195,9 +231,11 @@ export const fallbackProjects: Project[] = [
     tech: ["Laravel 12", "Blade", "MySQL"],
     repo_url: "https://github.com/Rayshan10/BandungEats",
     demo_url: null,
-    year: 2026,    gallery: [],
+    year: 2026,
     featured: false,
     thumbnail_url: null,
+    gallery: [],
+    metrics: [],
   },
   {
     slug: "hydrodash",
@@ -214,9 +252,11 @@ export const fallbackProjects: Project[] = [
     tech: ["PHP", "ESP32", "IoT", "Realtime"],
     repo_url: "https://github.com/Rayshan10/HydroDash",
     demo_url: null,
-    year: 2026,    gallery: [],
+    year: 2026,
     featured: false,
     thumbnail_url: null,
+    gallery: [],
+    metrics: [],
   },
 ];
 

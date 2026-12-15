@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/shared/brand-icons";
-import { getProjectBySlug, getProjects } from "@/lib/data";
+import { getProjects } from "@/lib/data";
 import { SiteHeader } from "@/components/sections/site-header";
 import { ProjectCard } from "@/components/shared/project-card";
 import { ProjectSlider } from "@/components/shared/project-slider";
@@ -22,7 +22,7 @@ export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const project = (await getProjects()).find((item) => item.slug === slug);
 
   if (!project) {
     return { title: "Proyek tidak ditemukan" };
@@ -47,13 +47,14 @@ const sections = [
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const projects = await getProjects();
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  const otherProjects = (await getProjects())
+  const otherProjects = projects
     .filter((item) => item.slug !== project.slug)
     .slice(0, 3);
 
@@ -93,6 +94,39 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </header>
 
+          {project.metrics.length > 0 ? (
+            <section
+              aria-label="Hasil terukur"
+              className="mx-auto mt-8 max-w-5xl border border-brand/30 bg-[#0b0b0b]"
+            >
+              <div className="flex items-center justify-between border-b border-brand/25 px-4 py-2.5 font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground">
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-px w-5 bg-brand" aria-hidden />
+                  Hasil terukur
+                </span>
+                <span className="text-brand">
+                  ({String(project.metrics.length).padStart(2, "0")})
+                </span>
+              </div>
+
+              <dl className="flex flex-col gap-px bg-brand/20 sm:flex-row">
+                {project.metrics.map((metric) => (
+                  <div
+                    key={`${metric.label}-${metric.value}`}
+                    className="flex-1 bg-[#0b0b0b] px-4 py-5"
+                  >
+                    <dt className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-muted-foreground">
+                      {metric.label}
+                    </dt>
+                    <dd className="display mt-2 text-3xl text-brand tabular-nums sm:text-4xl">
+                      {metric.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+
           <ProjectSlider project={project} />
 
           <div className="mx-auto mt-5 flex max-w-5xl flex-wrap justify-center gap-3">
@@ -120,19 +154,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ) : null}
           </div>
 
-          <div className="mt-12 grid gap-8 border-t border-foreground/25 pt-8 md:grid-cols-3 md:gap-10">
+          <div className="mt-14 border-t border-foreground/15">
             {sections.map((section) => (
-              <section key={section.key}>
-                <div className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em]">
-                  <span className="bg-brand px-1.5 py-0.5 text-[0.55rem] leading-none font-semibold text-brand-foreground">
+              <section
+                key={section.key}
+                id={section.key}
+                className="grid gap-5 border-b border-foreground/15 py-9 md:grid-cols-12 md:gap-10 md:py-12"
+              >
+                <div className="md:col-span-3">
+                  <span
+                    aria-hidden
+                    className="display block text-5xl leading-none text-brand/25 tabular-nums sm:text-6xl"
+                  >
                     {section.index}
                   </span>
-                  <span className="h-px w-5 bg-brand/40" aria-hidden />
-                  <span className="text-muted-foreground">
+                  <div className="mt-3 flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground">
+                    <span className="h-px w-5 bg-brand" aria-hidden />
                     {section.label}
-                  </span>
+                  </div>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+
+                <p className="text-base leading-[1.75] text-muted-foreground md:col-span-9 md:text-lg md:leading-[1.8]">
                   {project[section.key]}
                 </p>
               </section>
