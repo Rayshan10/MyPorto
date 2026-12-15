@@ -42,6 +42,7 @@ export type Experience = {
   start_date: string;
   end_date: string | null;
   description: string;
+  detail: string[];
   highlights: string[];
   tech: string[];
   photos: string[];
@@ -272,6 +273,11 @@ export const fallbackExperiences: Experience[] = [
     end_date: "2026-06-30",
     description:
       "Mengembangkan backend SiAdit, sistem informasi untuk sinkronisasi data pemakaman TPU Pandu.",
+    detail: [
+      "SiAdit lahir dari satu masalah sederhana: data pemakaman TPU Pandu masih tersebar di banyak berkas, sehingga audit dan sinkronisasi data memakan waktu. Saya masuk sebagai backend developer untuk membangun fondasi sistem yang menyatukan data tersebut dalam satu sumber.",
+      "Tanggung jawab saya mencakup perancangan skema database MySQL, autentikasi, dan Role-Based Access Control untuk tiga peran — admin, kepala TPU, dan kepala UPTD — sehingga setiap pengguna hanya melihat dan mengubah data sesuai kewenangannya.",
+      "Bagian paling menantang adalah mesin pencocokan data. Sistem harus mengklasifikasikan lebih dari 47.000 baris data secara otomatis, dan pada dataset aktual proses audit selesai dalam 19–21 detik. Pekerjaan saya tutup dengan 59 test otomatis, termasuk regresi untuk tanggal ganda dan double-claim.",
+    ],
     highlights: [
       "Merancang autentikasi dan RBAC untuk tiga peran: admin, kepala TPU, dan kepala UPTD.",
       "Membangun mesin pencocokan dan klasifikasi otomatis untuk 47.000+ baris data dengan waktu audit 19–21 detik.",
@@ -297,6 +303,11 @@ export const fallbackExperiences: Experience[] = [
     end_date: "2026-06-30",
     description:
       "Memimpin 47 pengurus dalam 6 departemen selama periode kepengurusan 2025/2026.",
+    detail: [
+      "Saya memimpin HIMATIF ULBI periode 2025/2026 bersama 47 pengurus yang tersebar di 6 departemen. Fokus saya bukan hanya menjalankan program kerja, tetapi memastikan setiap departemen punya arah dan ritme kerja yang jelas.",
+      "Bersama pengurus, saya menginisiasi 21 program kerja dan 6 agenda kerja, termasuk pembaruan sistem kaderisasi untuk mendukung regenerasi anggota. Saya juga membangun forum diskusi dan jalur penyaluran aspirasi mahasiswa.",
+      "Selain program internal, saya menjaga kolaborasi dengan himpunan lain di dalam maupun luar kampus, serta memastikan keputusan organisasi diambil lewat musyawarah yang terbuka.",
+    ],
     highlights: [
       "Menginisiasi 21 program kerja dan 6 agenda kerja, termasuk pembaruan sistem kaderisasi.",
       "Membangun forum diskusi dan penyaluran aspirasi mahasiswa.",

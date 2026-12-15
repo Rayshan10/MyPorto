@@ -3,7 +3,7 @@ import { formatRange } from "@/lib/format";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { TechBadge } from "@/components/shared/tech-badge";
-import { ExperienceGallery } from "@/components/shared/experience-gallery";
+import { ExperienceDetail } from "@/components/shared/experience-detail";
 
 export async function ExperienceSection() {
   const experiences = await getExperiences();
@@ -70,16 +70,16 @@ export async function ExperienceSection() {
                   </p>
 
                   {experience.metrics.length > 0 ? (
-                    <ul className="mt-6 flex flex-wrap items-baseline gap-x-7 gap-y-3 border-y border-foreground/15 py-3.5">
+                    <ul className="mt-6 grid grid-cols-3 gap-x-4 gap-y-4 border-y border-foreground/15 py-3.5 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-7 sm:gap-y-3">
                       {experience.metrics.map((metric) => (
                         <li
                           key={`${metric.label}-${metric.value}`}
-                          className="flex items-baseline gap-2"
+                          className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-2"
                         >
                           <span className="display text-xl text-brand tabular-nums sm:text-2xl">
                             {metric.value}
                           </span>
-                          <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-muted-foreground">
+                          <span className="font-mono text-[0.55rem] leading-tight uppercase tracking-[0.14em] text-muted-foreground">
                             {metric.label}
                           </span>
                         </li>
@@ -87,35 +87,13 @@ export async function ExperienceSection() {
                     </ul>
                   ) : null}
 
-                  <ul className="mt-5 grid gap-2.5">
-                    {experience.highlights.map((highlight) => (
-                      <li
-                        key={highlight}
-                        className="flex items-start gap-3 text-sm text-muted-foreground"
-                      >
-                        <span
-                          aria-hidden
-                          className="mt-[0.6rem] h-px w-4 shrink-0 bg-brand/70"
-                        />
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-
                   <div className="mt-6 flex flex-wrap gap-1.5">
                     {experience.tech.map((tech) => (
                       <TechBadge key={tech}>{tech}</TechBadge>
                     ))}
                   </div>
 
-                  {experience.photos.length > 0 ? (
-                    <div className="mt-8 max-w-3xl">
-                      <ExperienceGallery
-                        photos={experience.photos}
-                        label={`${experience.role} — ${experience.company}`}
-                      />
-                    </div>
-                  ) : null}
+                  <ExperienceDetail experience={experience} index={index} />
                 </div>
               </article>
             </Reveal>

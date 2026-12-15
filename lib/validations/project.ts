@@ -38,6 +38,7 @@ export const experienceSchema = z.object({
   start_date: z.string().trim().min(4, "Tanggal mulai wajib diisi."),
   end_date: z.string().trim().optional().or(z.literal("")),
   description: z.string().trim().default(""),
+  detail: z.string().trim().default(""),
   highlights: z.string().trim().default(""),
   tech: z.string().trim().default(""),
   metrics: z.string().trim().default(""),

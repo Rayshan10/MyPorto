@@ -20,6 +20,7 @@ export type ExperienceFormValues = {
   start_date: string;
   end_date: string;
   description: string;
+  detail: string[];
   highlights: string[];
   tech: string[];
   metrics: string;
@@ -116,6 +117,21 @@ export function ExperienceForm({
                 name="description"
                 rows={3}
                 defaultValue={experience?.description}
+              />
+            </Field>
+          </div>
+
+          <div className="sm:col-span-2">
+            <Field
+              label="Cerita detail (pop-up)"
+              htmlFor="detail"
+              hint="Satu paragraf per baris. Tampil di pop-up dokumentasi."
+            >
+              <Textarea
+                id="detail"
+                name="detail"
+                rows={5}
+                defaultValue={experience?.detail.join("\n")}
               />
             </Field>
           </div>

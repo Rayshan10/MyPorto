@@ -86,6 +86,7 @@ function mapExperience(row: Row): Experience {
     start_date: asString(row.start_date),
     end_date: typeof row.end_date === "string" ? row.end_date : null,
     description: asString(row.description),
+    detail: asStringArray(row.detail),
     highlights: asStringArray(row.highlights),
     tech: asStringArray(row.tech),
     photos: asStringArray(row.photos),

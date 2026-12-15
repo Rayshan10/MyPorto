@@ -70,6 +70,7 @@ export default async function AdminExperiencesPage({
                   start_date: editing.start_date ?? "",
                   end_date: editing.end_date ?? "",
                   description: editing.description ?? "",
+                  detail: (editing.detail ?? []) as string[],
                   highlights: editing.highlights ?? [],
                   tech: editing.tech ?? [],
                   metrics: (

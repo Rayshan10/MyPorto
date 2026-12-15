@@ -80,6 +80,7 @@ export async function saveExperience(
     start_date: formData.get("start_date"),
     end_date: formData.get("end_date"),
     description: formData.get("description"),
+    detail: formData.get("detail"),
     highlights: formData.get("highlights"),
     tech: formData.get("tech"),
     metrics: formData.get("metrics"),
@@ -135,6 +136,7 @@ export async function saveExperience(
     start_date: parsed.data.start_date,
     end_date: parsed.data.end_date || null,
     description: parsed.data.description || null,
+    detail: splitList(parsed.data.detail, "newline"),
     highlights: splitList(parsed.data.highlights, "newline"),
     tech: splitList(parsed.data.tech, "comma"),
     photos,
@@ -149,11 +151,12 @@ export async function saveExperience(
 
   let { error } = await save(payload);
 
-  // Kolom photos/metrics belum ada bila migrasi 0003 belum dijalankan.
+  // Kolom photos/metrics/detail belum ada bila migrasi 0003–0004 belum dijalankan.
   if (error?.code === "PGRST204") {
     const withoutNewColumns = { ...payload };
     delete (withoutNewColumns as { photos?: unknown }).photos;
     delete (withoutNewColumns as { metrics?: unknown }).metrics;
+    delete (withoutNewColumns as { detail?: unknown }).detail;
     ({ error } = await save(withoutNewColumns));
   }
 
