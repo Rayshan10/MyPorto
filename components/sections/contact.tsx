@@ -32,27 +32,35 @@ export async function ContactSection() {
   return (
     <section id="kontak" className="section">
       <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          <Reveal>
-            <SectionHeading
-              index="06"
-              label="Kontak"
-              title="Mari membangun sesuatu yang berguna."
-              description="Terbuka untuk posisi full-time, kontrak, maupun proyek lepas. Saya biasa membalas dalam 24 jam pada hari kerja."
-              stacked
-            />
+        <Reveal>
+          <SectionHeading
+            index="06"
+            label="Kontak"
+            title="Mari membangun sesuatu yang berguna."
+            description="Terbuka untuk posisi full-time, kontrak, maupun proyek lepas. Saya biasa membalas dalam 24 jam pada hari kerja."
+            stacked
+          />
+        </Reveal>
 
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-foreground/25 pt-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
-              <span className="inline-flex items-center gap-2.5">
-                <span className="h-px w-6 bg-brand" aria-hidden />
-                Saluran
-              </span>
-              <span className="text-brand">
-                {String(channels.length).padStart(2, "0")}
-              </span>
+        <div className="mt-12 grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
+          {/* Saluran */}
+          <Reveal>
+            <div className="flex items-center gap-3.5 rounded-2xl border border-emerald-500/10 bg-emerald-500/[0.06] px-5 py-4">
+              <span
+                aria-hidden
+                className="size-2.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_12px_2px_rgba(52,211,153,0.45)]"
+              />
+              <div>
+                <p className="text-sm font-medium text-white">
+                  {profile.availability || "Terbuka untuk peluang"}
+                </p>
+                <p className="mt-0.5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/45">
+                  Respons &lt;24 jam
+                </p>
+              </div>
             </div>
 
-            <div>
+            <div className="mt-3 grid gap-3">
               {channels.map((channel) => {
                 const Icon = channel.icon;
                 return (
@@ -63,52 +71,42 @@ export async function ContactSection() {
                       channel.href.startsWith("http") ? "_blank" : undefined
                     }
                     rel="noreferrer"
-                    className="group flex items-center gap-4 border-b border-border py-4 transition-colors duration-300 hover:bg-brand/[0.04]"
+                    className="group flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-[#121212] px-4 py-3.5 transition-colors duration-300 hover:border-brand/45 hover:bg-white/[0.03]"
                   >
-                    <span className="grid size-9 shrink-0 place-items-center border border-border text-muted-foreground transition-colors duration-300 group-hover:border-brand/60 group-hover:text-brand">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white/70 transition-colors duration-300 group-hover:border-brand/50 group-hover:text-brand">
                       <Icon className="size-4" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
+                      <span className="block font-mono text-[0.55rem] uppercase tracking-[0.18em] text-white/40">
                         {channel.label}
                       </span>
-                      <span className="mt-0.5 block truncate text-sm font-medium">
+                      <span className="mt-0.5 block truncate text-sm font-medium text-white">
                         {channel.value}
                       </span>
                     </span>
-                    <ArrowUpRight className="ml-auto size-4 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" />
+                    <ArrowUpRight className="ml-auto size-4 shrink-0 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" />
                   </a>
                 );
               })}
             </div>
 
-            <div className="mt-6 flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted-foreground">
+            <div className="mt-5 flex items-center gap-3 px-1 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-muted-foreground">
               <MapPin className="size-3.5 text-brand" />
               {profile.location} · WIB (UTC+7)
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="relative border border-brand/25 bg-card/40">
-              <span
-                aria-hidden
-                className="absolute top-0 left-0 h-px w-24 bg-gradient-to-r from-brand to-transparent"
-              />
+          {/* Formulir */}
+          <Reveal delay={0.08}>
+            <div className="rounded-2xl border border-white/[0.06] bg-[#111111] p-5 sm:p-7">
+              <h3 className="text-base font-semibold text-white">
+                Kirim pesan
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Isi formulir di bawah — pesan akan masuk ke inbox saya.
+              </p>
 
-              <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3 sm:px-6">
-                <h3 className="inline-flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-foreground">
-                  <span className="size-1 rounded-full bg-brand" aria-hidden />
-                  Kirim pesan
-                </h3>
-                <span className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground">
-                  Formulir / 01
-                </span>
-              </div>
-
-              <div className="p-5 sm:p-6">
-                <p className="mb-5 text-sm text-muted-foreground">
-                  Isi formulir di bawah — pesan akan masuk ke inbox saya.
-                </p>
+              <div className="mt-6">
                 <ContactForm />
               </div>
             </div>
