@@ -101,12 +101,6 @@ export async function Hero() {
                   View My Projects
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
-                <a
-                  href="#tentang"
-                  className="inline-flex h-[clamp(3rem,6.6vh,4rem)] items-center rounded-full border border-foreground/30 px-6 text-[0.95rem] font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground/5 lg:px-8 lg:text-[1.05rem]"
-                >
-                  About Me
-                </a>
                 {profile.cv_url ? (
                   <a
                     href={profile.cv_url}

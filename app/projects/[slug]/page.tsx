@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/shared/brand-icons";
-import { getProjects } from "@/lib/data";
+import { getProfile, getProjects } from "@/lib/data";
 import { SiteHeader } from "@/components/sections/site-header";
 import { ProjectCard } from "@/components/shared/project-card";
 import { ProjectSlider } from "@/components/shared/project-slider";
@@ -48,7 +48,10 @@ const sections = [
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const projects = await getProjects();
+  const [projects, profile] = await Promise.all([
+    getProjects(),
+    getProfile(),
+  ]);
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
@@ -61,7 +64,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader cvUrl={profile.cv_url} />
       <main className="relative isolate flex-1 overflow-hidden">
         <AmbientBackdrop variant="project" />
         <article className="relative container-page pt-28 pb-10 sm:pt-32 sm:pb-14">

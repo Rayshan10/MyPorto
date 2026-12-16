@@ -8,11 +8,14 @@ import { CertificationsSection } from "@/components/sections/certifications";
 import { ContactSection } from "@/components/sections/contact";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { AmbientBackdrop } from "@/components/shared/ambient-backdrop";
+import { getProfile } from "@/lib/data";
 
-export default function Home() {
+export default async function Home() {
+  const profile = await getProfile();
+
   return (
     <>
-      <SiteHeader />
+      <SiteHeader cvUrl={profile.cv_url} />
       <main className="flex-1">
         <Hero />
         <div className="relative isolate overflow-x-clip">

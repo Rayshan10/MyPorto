@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -14,7 +14,7 @@ const navLinks = [
   { href: "#kontak", id: "kontak", label: "Contact" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ cvUrl }: { cvUrl?: string | null }) {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const [open, setOpen] = useState(false);
@@ -131,6 +131,20 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          {cvUrl ? (
+            <a
+              href={cvUrl}
+              target="_blank"
+              rel="noreferrer"
+              download
+              className="group inline-flex h-10 items-center gap-2 rounded-full border border-brand/50 bg-brand/[0.08] px-3.5 text-[0.8rem] font-semibold text-foreground transition-all duration-300 hover:border-brand hover:bg-brand hover:text-white sm:px-4 sm:text-[0.85rem]"
+            >
+              <Download className="size-3.5 text-brand transition-colors duration-300 group-hover:text-white" />
+              <span className="sm:hidden">CV</span>
+              <span className="hidden sm:inline">Unduh CV</span>
+            </a>
+          ) : null}
+
           <button
             type="button"
             className="grid size-10 place-items-center rounded-lg border border-border/80 text-foreground transition-colors hover:border-brand/60 hover:text-brand lg:hidden"
@@ -173,6 +187,19 @@ export function SiteHeader() {
               {link.label}
             </a>
           ))}
+          {cvUrl ? (
+            <a
+              href={cvUrl}
+              target="_blank"
+              rel="noreferrer"
+              download
+              onClick={() => setOpen(false)}
+              className="mt-1 flex items-center gap-2 border-t border-border/60 py-3.5 pl-3 text-sm font-semibold text-brand"
+            >
+              <Download className="size-4" />
+              Unduh CV
+            </a>
+          ) : null}
         </nav>
       </div>
     </header>
