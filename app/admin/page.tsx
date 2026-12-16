@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Award,
   Briefcase,
-  Database,
   FolderKanban,
   Mail,
   Wrench,
@@ -11,6 +10,7 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { seedContent } from "@/lib/actions/seed";
 import { SubmitButton } from "@/components/admin/form-parts";
+import { AdminNotice } from "@/components/admin/notice";
 
 export const dynamic = "force-dynamic";
 
@@ -84,20 +84,20 @@ export default async function AdminDashboardPage() {
       </div>
 
       {setupError ? (
-        <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <p className="flex items-center gap-2 font-medium">
-            <Database className="size-4" />
-            Database belum siap
-          </p>
-          <p className="mt-1">
+        <AdminNotice
+          variant="warning"
+          title="Database belum siap"
+          className="mb-6"
+        >
+          <p>
             Jalankan berkas{" "}
-            <code className="rounded bg-amber-100 px-1 py-0.5">
+            <code className="rounded bg-amber-500/15 px-1 py-0.5 font-mono text-xs">
               supabase/migrations/0001_init.sql
             </code>{" "}
             di Supabase SQL Editor, lalu muat ulang halaman ini.
           </p>
           <p className="mt-2 font-mono text-xs opacity-70">{setupError}</p>
-        </div>
+        </AdminNotice>
       ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

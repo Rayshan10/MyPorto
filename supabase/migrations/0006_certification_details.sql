@@ -6,7 +6,8 @@
 alter table public.certifications
   add column if not exists description text,
   add column if not exists credential_id text,
-  add column if not exists score text;
+  add column if not exists score text,
+  add column if not exists updated_at timestamptz not null default now();
 
 -- 1. Perbarui baris yang sudah ada.
 update public.certifications

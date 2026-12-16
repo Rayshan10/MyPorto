@@ -39,7 +39,6 @@ export async function saveProject(
     outcome: formData.get("outcome"),
     role: formData.get("role"),
     tech: formData.get("tech"),
-    metrics: formData.get("metrics"),
     repo_url: formData.get("repo_url"),
     demo_url: formData.get("demo_url"),
     year: formData.get("year"),
@@ -58,17 +57,6 @@ export async function saveProject(
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
-
-  // Satu metrik per baris dengan format "nilai | label".
-  const metrics = parsed.data.metrics
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const [value, ...labelParts] = line.split("|");
-      return { value: (value ?? "").trim(), label: labelParts.join("|").trim() };
-    })
-    .filter((metric) => metric.value && metric.label);
 
   let thumbnailUrl =
     String(formData.get("thumbnail_current") ?? "").trim() || null;
@@ -106,7 +94,6 @@ export async function saveProject(
     outcome: parsed.data.outcome,
     role: parsed.data.role,
     tech,
-    metrics,
     repo_url: parsed.data.repo_url || null,
     demo_url: parsed.data.demo_url || null,
     year: parsed.data.year,
@@ -121,14 +108,7 @@ export async function saveProject(
       ? supabase.from("projects").update(data).eq("id", id)
       : supabase.from("projects").insert(data);
 
-  let { error } = await save(payload);
-
-  // Kolom metrics belum ada bila migrasi 0002 belum dijalankan.
-  if (error?.code === "PGRST204") {
-    const withoutMetrics = { ...payload };
-    delete (withoutMetrics as { metrics?: unknown }).metrics;
-    ({ error } = await save(withoutMetrics));
-  }
+  const { error } = await save(payload);
 
   if (error) {
     return { error: error.message };

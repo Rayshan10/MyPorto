@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Image from "next/image";
 import { saveProfile } from "@/lib/actions/content";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,18 +17,73 @@ export type ProfileFormValues = {
   email: string;
   linkedin_url: string;
   github_url: string;
+  photo_url: string;
   cv_url: string;
   availability: string;
 };
 
 export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
   const [state, formAction] = useActionState(saveProfile, {});
+  const previewPhoto = profile.photo_url || "/images/foto-formal.webp";
 
   return (
     <form action={formAction} className="space-y-5">
       <input type="hidden" name="id" value={profile.id} />
 
       <FormMessage error={state.error} success={state.success} />
+
+      <div className="rounded-xl border border-border bg-card p-5">
+        <h2 className="mb-4 text-sm font-semibold">Foto profil</h2>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-lg border border-border bg-muted">
+            <Image
+              src={previewPhoto}
+              alt="Pratinjau foto profil"
+              fill
+              sizes="96px"
+              className="object-cover object-[50%_12%]"
+              unoptimized
+            />
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-3">
+            <Field
+              label="Ganti foto profil"
+              htmlFor="photo_file"
+              hint="JPG/PNG/WebP, maksimal 5 MB. Dipakai di bagian Tentang."
+            >
+              <input
+                id="photo_file"
+                name="photo_file"
+                type="file"
+                accept="image/*"
+                className="block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1 file:text-sm"
+              />
+            </Field>
+
+            <input
+              type="hidden"
+              name="photo_current"
+              value={profile.photo_url}
+            />
+
+            {profile.photo_url ? (
+              <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  name="remove_photo"
+                  className="size-3.5 accent-[var(--primary)]"
+                />
+                Hapus foto unggahan (kembali ke foto bawaan)
+              </label>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                Saat ini memakai foto bawaan.
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
 
       <div className="rounded-xl border border-border bg-card p-5">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -93,12 +149,8 @@ export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
             />
           </Field>
 
-          <div className="sm:col-span-2">
-            <Field
-              label="URL CV (PDF)"
-              htmlFor="cv_url"
-              hint="Tautan publik ke berkas PDF CV — dipakai tombol Unduh CV di hero, kontak, dan footer."
-            >
+          <div className="space-y-3 sm:col-span-2">
+            <Field label="URL CV (PDF)" htmlFor="cv_url">
               <Input
                 id="cv_url"
                 name="cv_url"
@@ -107,6 +159,34 @@ export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
                 placeholder="https://.../CV-Rayshan-Gani-Putra.pdf"
               />
             </Field>
+
+            <Field
+              label="Unggah berkas CV baru"
+              htmlFor="cv_file"
+              hint="PDF, maksimal 10 MB. Jika diunggah, URL CV di atas otomatis diganti."
+            >
+              <input
+                id="cv_file"
+                name="cv_file"
+                type="file"
+                accept="application/pdf,.pdf"
+                className="block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1 file:text-sm"
+              />
+            </Field>
+
+            {profile.cv_url ? (
+              <p className="text-xs text-muted-foreground">
+                CV saat ini:{" "}
+                <a
+                  href={profile.cv_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-primary hover:underline"
+                >
+                  buka berkas
+                </a>
+              </p>
+            ) : null}
           </div>
 
           <div className="sm:col-span-2">

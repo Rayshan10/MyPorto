@@ -5,6 +5,7 @@ import { deleteExperience } from "@/lib/actions/content";
 import { AdminPageHeader, EmptyState } from "@/components/admin/page-header";
 import { ExperienceForm } from "@/components/admin/experience-form";
 import { DeleteForm } from "@/components/admin/delete-form";
+import { AdminNotice } from "@/components/admin/notice";
 import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
@@ -40,9 +41,7 @@ export default async function AdminExperiencesPage({
       />
 
       {error ? (
-        <p className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          {error.message}
-        </p>
+        <AdminNotice variant="error">{error.message}</AdminNotice>
       ) : null}
 
       <section className="mb-6 rounded-xl border border-border bg-card p-5">

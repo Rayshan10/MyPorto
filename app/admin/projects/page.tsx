@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ExternalLink, Eye, EyeOff, Pencil, Star } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { deleteProject, toggleProjectFlag } from "@/lib/actions/projects";
 import { AdminPageHeader, EmptyState } from "@/components/admin/page-header";
 import { DeleteForm } from "@/components/admin/delete-form";
+import { AdminNotice } from "@/components/admin/notice";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -28,9 +30,7 @@ export default async function AdminProjectsPage() {
       />
 
       {error ? (
-        <p className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          {error.message}
-        </p>
+        <AdminNotice variant="error">{error.message}</AdminNotice>
       ) : null}
 
       {!projects || projects.length === 0 ? (
@@ -55,10 +55,30 @@ export default async function AdminProjectsPage() {
                 {projects.map((project) => (
                   <tr key={project.id} className="align-middle">
                     <td className="px-4 py-3">
-                      <p className="font-medium">{project.title}</p>
-                      <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-                        /projects/{project.slug}
-                      </p>
+                      <div className="flex items-center gap-3">
+                        <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-muted">
+                          {project.thumbnail_url ? (
+                            <Image
+                              src={project.thumbnail_url}
+                              alt=""
+                              fill
+                              sizes="80px"
+                              className="object-cover"
+                              unoptimized
+                            />
+                          ) : (
+                            <span className="grid h-full w-full place-items-center text-[0.6rem] font-mono uppercase tracking-wider text-muted-foreground">
+                              —
+                            </span>
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-medium">{project.title}</p>
+                          <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+                            /projects/{project.slug}
+                          </p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">
                       {project.year ?? "—"}
@@ -69,7 +89,7 @@ export default async function AdminProjectsPage() {
                           className={cn(
                             "rounded-full px-2 py-0.5 text-[0.7rem] font-medium",
                             project.published
-                              ? "bg-emerald-50 text-emerald-700"
+                              ? "bg-emerald-500/15 text-emerald-300"
                               : "bg-muted text-muted-foreground",
                           )}
                         >

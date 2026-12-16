@@ -56,6 +56,27 @@ function folderSlug(value: string) {
   return slug || "pengalaman";
 }
 
+function safeFileBase(name: string, fallback: string) {
+  const base = name
+    .replace(/\.[^.]+$/, "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 50);
+
+  return base || fallback;
+}
+
+function imageExtension(file: File) {
+  const fromName = file.name.split(".").pop()?.toLowerCase();
+  if (fromName && /^[a-z0-9]+$/.test(fromName)) return fromName;
+  if (file.type === "image/png") return "png";
+  if (file.type === "image/webp") return "webp";
+  return "jpg";
+}
+
 function revalidateContent() {
   revalidatePath("/");
   revalidatePath("/admin");
@@ -239,11 +260,40 @@ export async function saveCertification(
     };
   }
 
+  const removedImage = formData.get("remove_image") === "on";
+  let fileUrl = removedImage
+    ? null
+    : String(formData.get("image_current") ?? "").trim() || null;
+
+  const imageFile = formData.get("image_file");
+  if (imageFile instanceof File && imageFile.size > 0) {
+    if (!imageFile.type.startsWith("image/")) {
+      return { error: "Berkas foto sertifikat harus berupa gambar." };
+    }
+    if (imageFile.size > 5 * 1024 * 1024) {
+      return { error: "Ukuran foto sertifikat maksimal 5 MB." };
+    }
+
+    const objectPath = `certifications/${safeFileBase(imageFile.name, "sertifikat")}-${crypto.randomUUID().slice(0, 8)}.${imageExtension(imageFile)}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from("portfolio")
+      .upload(objectPath, imageFile, { contentType: imageFile.type });
+
+    if (uploadError) {
+      return { error: `Upload foto sertifikat gagal: ${uploadError.message}` };
+    }
+
+    const { data } = supabase.storage.from("portfolio").getPublicUrl(objectPath);
+    fileUrl = data.publicUrl;
+  }
+
   const payload = {
     name: parsed.data.name,
     issuer: parsed.data.issuer,
     issued_at: parsed.data.issued_at || null,
     credential_url: parsed.data.credential_url || null,
+    file_url: fileUrl,
     description: parsed.data.description || null,
     credential_id: parsed.data.credential_id || null,
     score: parsed.data.score || null,
@@ -307,6 +357,60 @@ export async function saveProfile(
     };
   }
 
+  const removedPhoto = formData.get("remove_photo") === "on";
+  let photoUrl = removedPhoto
+    ? null
+    : String(formData.get("photo_current") ?? "").trim() || null;
+
+  const photoFile = formData.get("photo_file");
+  if (photoFile instanceof File && photoFile.size > 0) {
+    if (!photoFile.type.startsWith("image/")) {
+      return { error: "Berkas foto profil harus berupa gambar." };
+    }
+    if (photoFile.size > 5 * 1024 * 1024) {
+      return { error: "Ukuran foto profil maksimal 5 MB." };
+    }
+
+    const objectPath = `profile/${safeFileBase(photoFile.name, "profil")}-${crypto.randomUUID().slice(0, 8)}.${imageExtension(photoFile)}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from("portfolio")
+      .upload(objectPath, photoFile, { contentType: photoFile.type });
+
+    if (uploadError) {
+      return { error: `Upload foto profil gagal: ${uploadError.message}` };
+    }
+
+    const { data } = supabase.storage.from("portfolio").getPublicUrl(objectPath);
+    photoUrl = data.publicUrl;
+  }
+
+  let cvUrl = parsed.data.cv_url || null;
+  const cvFile = formData.get("cv_file");
+  if (cvFile instanceof File && cvFile.size > 0) {
+    const isPdf =
+      cvFile.type === "application/pdf" || /\.pdf$/i.test(cvFile.name);
+    if (!isPdf) {
+      return { error: "Berkas CV harus berupa PDF." };
+    }
+    if (cvFile.size > 10 * 1024 * 1024) {
+      return { error: "Ukuran berkas CV maksimal 10 MB." };
+    }
+
+    const objectPath = `cv/${safeFileBase(cvFile.name, "cv")}-${crypto.randomUUID().slice(0, 8)}.pdf`;
+
+    const { error: uploadError } = await supabase.storage
+      .from("portfolio")
+      .upload(objectPath, cvFile, { contentType: "application/pdf" });
+
+    if (uploadError) {
+      return { error: `Upload berkas CV gagal: ${uploadError.message}` };
+    }
+
+    const { data } = supabase.storage.from("portfolio").getPublicUrl(objectPath);
+    cvUrl = data.publicUrl;
+  }
+
   const payload = {
     full_name: parsed.data.full_name,
     headline: parsed.data.headline,
@@ -315,7 +419,8 @@ export async function saveProfile(
     email: parsed.data.email || null,
     linkedin_url: parsed.data.linkedin_url || null,
     github_url: parsed.data.github_url || null,
-    cv_url: parsed.data.cv_url || null,
+    photo_url: photoUrl,
+    cv_url: cvUrl,
     availability: parsed.data.availability,
   };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Image from "next/image";
 import { saveCertification, saveSkill } from "@/lib/actions/content";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -78,6 +79,7 @@ export function CertificationForm({
     description: string;
     credential_id: string;
     score: string;
+    image_url: string;
     sort_order: number;
   };
 }) {
@@ -183,6 +185,54 @@ export function CertificationForm({
               placeholder="https://..."
             />
           </Field>
+        </div>
+
+        <div className="sm:col-span-2">
+          <Field
+            label="Foto sertifikat"
+            htmlFor="image_file"
+            hint="JPG/PNG/WebP, maksimal 5 MB. Tampil di kartu carousel sertifikasi."
+          >
+            <input
+              id="image_file"
+              name="image_file"
+              type="file"
+              accept="image/*"
+              className="block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1 file:text-sm"
+            />
+          </Field>
+
+          <input
+            type="hidden"
+            name="image_current"
+            value={certification?.image_url ?? ""}
+          />
+
+          {certification?.image_url ? (
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <div className="relative h-20 w-32 overflow-hidden rounded-md border border-border bg-muted">
+                <Image
+                  src={certification.image_url}
+                  alt="Foto sertifikat saat ini"
+                  fill
+                  sizes="128px"
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+              <div className="space-y-1 text-xs text-muted-foreground">
+                <p>Foto saat ini. Unggah berkas baru untuk menggantinya.</p>
+                <label className="flex items-center gap-2 text-foreground">
+                  <input
+                    type="checkbox"
+                    name="remove_image"
+                    className="size-3.5 accent-[var(--primary)]"
+                  />
+                  Hapus foto
+                </label>
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
 

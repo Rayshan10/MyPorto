@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { ExternalLink, Pencil } from "lucide-react";
+import Image from "next/image";
+import { Award, ExternalLink, Pencil } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { deleteCertification } from "@/lib/actions/content";
 import { AdminPageHeader, EmptyState } from "@/components/admin/page-header";
 import { CertificationForm } from "@/components/admin/simple-forms";
 import { DeleteForm } from "@/components/admin/delete-form";
+import { AdminNotice } from "@/components/admin/notice";
 import { Button } from "@/components/ui/button";
+import { fallbackCertifications } from "@/lib/data/fallback";
 
 export const dynamic = "force-dynamic";
 
@@ -24,13 +27,47 @@ export default async function AdminCertificationsPage({
 }) {
   const { edit } = await searchParams;
   const supabase = await createClient();
-  const { data: certifications, error } = await supabase
-    .from("certifications")
-    .select("*")
-    .order("sort_order", { ascending: true })
-    .order("issued_at", { ascending: false });
+  const [{ data: certifications, error }, { error: detailsError }] =
+    await Promise.all([
+      supabase
+        .from("certifications")
+        .select("*")
+        .order("sort_order", { ascending: true })
+        .order("issued_at", { ascending: false }),
+      supabase.from("certifications").select("description, updated_at").limit(1),
+    ]);
 
-  const editing = certifications?.find((item) => item.id === edit);
+  const migrationMissing = detailsError?.code === "42703";
+  const catalog = new Map(
+    fallbackCertifications.map((item) => [item.name.toLowerCase(), item]),
+  );
+
+  const rows = (certifications ?? []).map((row) => {
+    const extra = catalog.get(String(row.name ?? "").toLowerCase());
+    return {
+      id: row.id as string,
+      name: (row.name as string | null) ?? "",
+      issuer: (row.issuer as string | null) ?? "",
+      issued_at: (row.issued_at as string | null) ?? "",
+      credential_url: (row.credential_url as string | null) ?? "",
+      description: migrationMissing
+        ? (row.description as string | null) || extra?.description || ""
+        : ((row.description as string | null) ?? ""),
+      credential_id: migrationMissing
+        ? (row.credential_id as string | null) || extra?.credential_id || ""
+        : ((row.credential_id as string | null) ?? ""),
+      score: migrationMissing
+        ? (row.score as string | null) || extra?.score || ""
+        : ((row.score as string | null) ?? ""),
+      image_url:
+        migrationMissing
+          ? (row.file_url as string | null) || extra?.image_url || ""
+          : ((row.file_url as string | null) ?? ""),
+      sort_order: (row.sort_order as number | null) ?? 0,
+    };
+  });
+
+  const editing = rows.find((item) => item.id === edit);
 
   return (
     <div>
@@ -39,10 +76,25 @@ export default async function AdminCertificationsPage({
         description="Daftar sertifikat dan pelatihan yang sudah diselesaikan."
       />
 
+      {migrationMissing ? (
+        <AdminNotice
+          variant="warning"
+          title="Migrasi database 0006 belum dijalankan"
+          className="mb-6"
+        >
+          Jalankan berkas{" "}
+          <code className="rounded bg-amber-500/15 px-1 py-0.5 font-mono text-xs">
+            supabase/migrations/0006_certification_details.sql
+          </code>{" "}
+          di Supabase SQL Editor. Sebelum migrasi dijalankan, deskripsi, ID
+          kredensial, nilai/badge, dan tiga sertifikat baru belum tersimpan di
+          database dan hanya tampil dari katalog sementara. Migrasi ini juga
+          menambahkan kolom updated_at yang dibutuhkan trigger update.
+        </AdminNotice>
+      ) : null}
+
       {error ? (
-        <p className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          {error.message}
-        </p>
+        <AdminNotice variant="error">{error.message}</AdminNotice>
       ) : null}
 
       <section className="mb-6 rounded-xl border border-border bg-card p-5">
@@ -63,40 +115,60 @@ export default async function AdminCertificationsPage({
             editing
               ? {
                   id: editing.id,
-                  name: editing.name ?? "",
-                  issuer: editing.issuer ?? "",
-                  issued_at: editing.issued_at ?? "",
-                  credential_url: editing.credential_url ?? "",
-                  description: editing.description ?? "",
-                  credential_id: editing.credential_id ?? "",
-                  score: editing.score ?? "",
-                  sort_order: editing.sort_order ?? 0,
+                  name: editing.name,
+                  issuer: editing.issuer,
+                  issued_at: editing.issued_at,
+                  credential_url: editing.credential_url,
+                  description: editing.description,
+                  credential_id: editing.credential_id,
+                  score: editing.score,
+                  image_url: editing.image_url,
+                  sort_order: editing.sort_order,
                 }
               : undefined
           }
         />
       </section>
 
-      {!certifications || certifications.length === 0 ? (
+      {rows.length === 0 ? (
         <EmptyState
           title="Belum ada sertifikasi"
           description="Tambahkan sertifikat pertama lewat formulir di atas."
         />
       ) : (
         <div className="space-y-2">
-          {certifications.map((certification) => (
+          {rows.map((certification) => (
             <div
               key={certification.id}
               className="flex items-start justify-between gap-3 rounded-xl border border-border bg-card p-4"
             >
-              <div className="min-w-0">
-                <p className="text-sm font-medium">{certification.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {certification.issuer}
-                  {certification.issued_at
-                    ? ` · ${formatDate(certification.issued_at)}`
-                    : ""}
-                </p>
+              <div className="flex min-w-0 items-start gap-3">
+                <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-muted">
+                  {certification.image_url ? (
+                    <Image
+                      src={certification.image_url}
+                      alt=""
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                      unoptimized
+                    />
+                  ) : (
+                    <span className="grid h-full w-full place-items-center text-muted-foreground">
+                      <Award className="size-4" />
+                    </span>
+                  )}
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">{certification.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {certification.issuer}
+                    {certification.issued_at
+                      ? ` · ${formatDate(certification.issued_at)}`
+                      : ""}
+                  </p>
+                </div>
               </div>
 
               <div className="flex shrink-0 items-center gap-1">

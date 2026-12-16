@@ -22,6 +22,7 @@ export default async function AdminProfilePage() {
     email: profile?.email ?? fallbackProfile.email,
     linkedin_url: profile?.linkedin_url ?? fallbackProfile.linkedin_url,
     github_url: profile?.github_url ?? fallbackProfile.github_url,
+    photo_url: profile?.photo_url ?? "",
     cv_url: profile?.cv_url ?? fallbackProfile.cv_url ?? "",
     availability: profile?.availability ?? fallbackProfile.availability,
   };

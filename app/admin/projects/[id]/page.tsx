@@ -33,9 +33,6 @@ export default async function EditProjectPage({
     outcome: project.outcome ?? "",
     role: project.role ?? "",
     tech: project.tech ?? [],
-    metrics: ((project.metrics ?? []) as { value: string; label: string }[])
-      .map((metric) => `${metric.value} | ${metric.label}`)
-      .join("\n"),
     repo_url: project.repo_url ?? "",
     demo_url: project.demo_url ?? "",
     year: project.year ?? new Date().getFullYear(),

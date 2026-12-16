@@ -50,7 +50,7 @@ export default async function LoginPage() {
           {isSupabaseConfigured() ? (
             <LoginForm />
           ) : (
-            <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">
               Supabase belum dikonfigurasi. Isi <code>.env.local</code> terlebih
               dahulu.
             </p>

@@ -39,8 +39,8 @@ export function FormMessage({
       className={cn(
         "rounded-md border px-3 py-2 text-sm",
         error
-          ? "border-red-200 bg-red-50 text-red-700"
-          : "border-emerald-200 bg-emerald-50 text-emerald-700",
+          ? "border-red-500/35 bg-red-500/10 text-red-200"
+          : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
       )}
     >
       {error ?? success}

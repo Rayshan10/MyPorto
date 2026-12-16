@@ -216,7 +216,7 @@ export async function getCertifications(): Promise<Certification[]> {
       const name = asString(row.name);
       const extra = catalog.get(name.toLowerCase());
       // Bila migrasi 0006 belum dijalankan, lengkapi kolom baru dari katalog.
-      const legacy = !asString(row.description);
+      const legacy = !("description" in row);
 
       return {
         name,
@@ -226,10 +226,17 @@ export async function getCertifications(): Promise<Certification[]> {
           typeof row.credential_url === "string"
             ? row.credential_url
             : (extra?.credential_url ?? null),
-        description: asString(row.description) || extra?.description || "",
-        credential_id: asString(row.credential_id) || extra?.credential_id || "",
-        score: asString(row.score) || extra?.score || null,
-        image_url: asString(row.file_url) || extra?.image_url || null,
+        description: legacy
+          ? asString(row.description) || extra?.description || ""
+          : asString(row.description),
+        credential_id: legacy
+          ? asString(row.credential_id) || extra?.credential_id || ""
+          : asString(row.credential_id),
+        score: legacy
+          ? asString(row.score) || extra?.score || null
+          : asString(row.score) || null,
+        image_url:
+          asString(row.file_url) || (legacy ? (extra?.image_url ?? null) : null),
         sort_order:
           legacy && extra ? extra.sort_order : Number(row.sort_order) || 0,
       } satisfies Certification;

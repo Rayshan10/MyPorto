@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { deleteMessage, markMessageRead } from "@/lib/actions/messages";
 import { AdminPageHeader, EmptyState } from "@/components/admin/page-header";
 import { DeleteForm } from "@/components/admin/delete-form";
+import { AdminNotice } from "@/components/admin/notice";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -39,9 +40,7 @@ export default async function AdminMessagesPage() {
       />
 
       {error ? (
-        <p className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          {error.message}
-        </p>
+        <AdminNotice variant="error">{error.message}</AdminNotice>
       ) : null}
 
       {!messages || messages.length === 0 ? (
