@@ -29,7 +29,7 @@ export async function CertificationsSection() {
             </span>
           </div>
 
-          <div className="mt-1">
+          <div className="mt-6">
             <CertificationCarousel items={certifications} />
           </div>
         </Reveal>

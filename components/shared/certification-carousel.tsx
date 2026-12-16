@@ -7,8 +7,6 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
-  Pause,
-  Play,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -28,7 +26,6 @@ export function CertificationCarousel({
   const dialogTitleId = useId();
 
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const activeRef = useRef(0);
@@ -87,7 +84,7 @@ export function CertificationCarousel({
 
   // Slide otomatis; berhenti saat kursor di atas, dijeda, atau popup terbuka.
   useEffect(() => {
-    if (paused || hovered || lightbox !== null || count < 2) return;
+    if (hovered || lightbox !== null || count < 2) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -102,7 +99,7 @@ export function CertificationCarousel({
     }, AUTOPLAY_MS);
 
     return () => window.clearInterval(timer);
-  }, [paused, hovered, lightbox, count, scrollToCard]);
+  }, [hovered, lightbox, count, scrollToCard]);
 
   // Navigasi keyboard + kunci scroll saat popup sertifikat terbuka.
   useEffect(() => {
@@ -251,41 +248,6 @@ export function CertificationCarousel({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Kontrol carousel */}
-      {count > 1 ? (
-        <div className="mb-5 flex items-center justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => goTo(active - 1)}
-            aria-label="Sertifikat sebelumnya"
-            className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:border-brand hover:text-brand"
-          >
-            <ChevronLeft className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            aria-label={paused ? "Lanjutkan slide" : "Jeda slide"}
-            aria-pressed={paused}
-            className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:border-brand hover:text-brand"
-          >
-            {paused ? (
-              <Play className="size-3.5" />
-            ) : (
-              <Pause className="size-3.5" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo(active + 1)}
-            aria-label="Sertifikat berikutnya"
-            className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:border-brand hover:text-brand"
-          >
-            <ChevronRight className="size-4" />
-          </button>
-        </div>
-      ) : null}
-
       {/* Trek kartu */}
       <div
         ref={trackRef}
