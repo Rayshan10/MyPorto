@@ -2,12 +2,14 @@ import { getProjects } from "@/lib/data";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ProjectPager } from "@/components/shared/project-pager";
+import { SectionDecor } from "@/components/shared/section-decor";
 
 export async function ProjectsSection() {
   const projects = await getProjects();
 
   return (
     <section id="proyek" className="section">
+      <SectionDecor index="03" />
       <div className="container-page">
         <Reveal>
           <SectionHeading

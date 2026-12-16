@@ -154,7 +154,7 @@
   }
 
   .section {
-    @apply scroll-mt-24 border-t border-brand/25 py-16 sm:py-20 lg:py-24;
+    @apply relative isolate scroll-mt-24 border-t border-brand/25 py-16 sm:py-20 lg:py-24;
   }
 
   .eyebrow {
@@ -185,6 +185,66 @@
       transparent 1px
     );
     background-size: 25% 100%;
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 72px 72px;
+    opacity: 0.55;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 8%,
+      #000 92%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 8%,
+      #000 92%,
+      transparent 100%
+    );
+  }
+
+  .blueprint-dots {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    opacity: 0.28;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+  }
+
+  .watermark-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 0.78;
+    color: rgba(255, 255, 255, 0.022);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.055);
+    user-select: none;
+  }
+
+  .ambient-orb {
+    animation: ambient-drift 26s ease-in-out infinite alternate;
+    will-change: transform;
   }
 }
 
@@ -279,6 +339,15 @@
   }
 }
 
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -286,7 +355,8 @@
 
   .marquee-track,
   .float-y,
-  .hero-media {
+  .hero-media,
+  .ambient-orb {
     animation: none;
   }
 }

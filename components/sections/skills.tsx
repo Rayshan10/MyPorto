@@ -1,6 +1,7 @@
 import { getSkillGroups } from "@/lib/data";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { SectionDecor } from "@/components/shared/section-decor";
 
 export async function SkillsSection() {
   const groups = await getSkillGroups();
@@ -8,6 +9,7 @@ export async function SkillsSection() {
 
   return (
     <section id="keahlian" className="section">
+      <SectionDecor index="04" />
       <div className="container-page">
         <Reveal>
           <SectionHeading

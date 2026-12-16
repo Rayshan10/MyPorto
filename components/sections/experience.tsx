@@ -2,12 +2,14 @@ import { getExperiences } from "@/lib/data";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ExperienceEntry } from "@/components/shared/experience-entry";
+import { SectionDecor } from "@/components/shared/section-decor";
 
 export async function ExperienceSection() {
   const experiences = await getExperiences();
 
   return (
     <section id="pengalaman" className="section">
+      <SectionDecor index="02" />
       <div className="container-page">
         <Reveal>
           <SectionHeading

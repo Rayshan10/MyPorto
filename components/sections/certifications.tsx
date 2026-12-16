@@ -2,12 +2,14 @@ import { getCertifications } from "@/lib/data";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { CertificationCarousel } from "@/components/shared/certification-carousel";
+import { SectionDecor } from "@/components/shared/section-decor";
 
 export async function CertificationsSection() {
   const certifications = await getCertifications();
 
   return (
     <section id="sertifikasi" className="section">
+      <SectionDecor index="05" />
       <div className="container-page">
         <Reveal>
           <SectionHeading

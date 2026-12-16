@@ -4,6 +4,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ContactForm } from "@/components/shared/contact-form";
+import { SectionDecor } from "@/components/shared/section-decor";
 
 export async function ContactSection() {
   const profile = await getProfile();
@@ -31,6 +32,7 @@ export async function ContactSection() {
 
   return (
     <section id="kontak" className="section">
+      <SectionDecor index="06" />
       <div className="container-page">
         <Reveal>
           <SectionHeading

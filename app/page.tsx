@@ -7,6 +7,7 @@ import { SkillsSection } from "@/components/sections/skills";
 import { CertificationsSection } from "@/components/sections/certifications";
 import { ContactSection } from "@/components/sections/contact";
 import { SiteFooter } from "@/components/sections/site-footer";
+import { AmbientBackdrop } from "@/components/shared/ambient-backdrop";
 
 export default function Home() {
   return (
@@ -14,12 +15,15 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
-        <About />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <CertificationsSection />
-        <ContactSection />
+        <div className="relative isolate overflow-x-clip">
+          <AmbientBackdrop />
+          <About />
+          <ExperienceSection />
+          <ProjectsSection />
+          <SkillsSection />
+          <CertificationsSection />
+          <ContactSection />
+        </div>
       </main>
       <SiteFooter />
     </>

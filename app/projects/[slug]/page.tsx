@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/sections/site-header";
 import { ProjectCard } from "@/components/shared/project-card";
 import { ProjectSlider } from "@/components/shared/project-slider";
 import { TechBadge } from "@/components/shared/tech-badge";
+import { AmbientBackdrop } from "@/components/shared/ambient-backdrop";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -61,8 +62,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
-        <article className="container-page pt-28 pb-10 sm:pt-32 sm:pb-14">
+      <main className="relative isolate flex-1 overflow-hidden">
+        <AmbientBackdrop variant="project" />
+        <article className="relative container-page pt-28 pb-10 sm:pt-32 sm:pb-14">
           <Link
             href="/#proyek"
             className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-brand"
@@ -71,7 +73,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             Kembali ke proyek
           </Link>
 
-          <header className="mt-8">
+          <header className="relative isolate mt-8">
+            <span
+              aria-hidden
+              className="watermark-num pointer-events-none absolute -top-14 right-0 -z-10 hidden text-[15rem] sm:block lg:-top-24 lg:text-[21rem]"
+            >
+              {project.year}
+            </span>
+
             <div className="flex items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted-foreground">
               <span className="text-brand">{project.year}</span>
               <span className="h-px w-8 bg-brand/40" aria-hidden />
@@ -94,7 +103,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </header>
 
-          <ProjectSlider project={project} />
+          <div className="relative isolate">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-4 top-16 -bottom-8 -z-10 rounded-[2.5rem] bg-[radial-gradient(60%_55%_at_50%_50%,rgba(229,9,20,0.16),transparent_72%)]"
+            />
+            <ProjectSlider project={project} />
+          </div>
 
           <div className="mx-auto mt-5 flex max-w-5xl flex-wrap justify-center gap-3">
             {project.repo_url ? (

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getProfile } from "@/lib/data";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { SectionDecor } from "@/components/shared/section-decor";
 
 export async function About() {
   const profile = await getProfile();
@@ -10,6 +11,7 @@ export async function About() {
 
   return (
     <section id="tentang" className="section lg:py-20">
+      <SectionDecor index="01" />
       <div className="container-page grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         {/* Narasi */}
         <Reveal className="flex flex-col">
