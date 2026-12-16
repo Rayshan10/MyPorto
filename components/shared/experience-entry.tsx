@@ -83,26 +83,26 @@ export function ExperienceEntry({
         aria-labelledby={titleId}
         ref={panelRef}
         tabIndex={-1}
-        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col border border-white/10 bg-[#0d0d0d] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] focus:outline-none sm:max-h-[88dvh]"
+        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] focus:outline-none sm:max-h-[88dvh]"
       >
         <button
           type="button"
           onClick={close}
           aria-label="Tutup detail pengalaman"
-          className="absolute top-3 right-3 z-20 grid size-9 place-items-center border border-white/20 bg-black/70 text-white/80 backdrop-blur-sm transition-colors hover:border-brand hover:text-brand"
+          className="absolute top-3 right-3 z-20 grid size-9 place-items-center rounded-full border border-white/15 bg-black/45 text-white/75 backdrop-blur-md transition-colors hover:border-brand hover:text-brand sm:top-4 sm:right-4 sm:size-10"
         >
           <X className="size-4" />
         </button>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-color:rgba(255,255,255,0.16)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-white/15 [&::-webkit-scrollbar-track]:bg-transparent">
           {total > 0 ? (
-            <div className="border-b border-white/10">
+            <div className="pt-3 sm:pt-4">
               <div className="relative flex w-full items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photos[photoIndex]}
                   alt={`${experience.role} — dokumentasi ${photoIndex + 1}`}
-                  className="block h-auto max-h-[42dvh] w-auto max-w-full sm:max-h-[50dvh]"
+                  className="block h-auto max-h-[42dvh] w-auto max-w-full rounded-xl object-contain shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] sm:max-h-[50dvh]"
                 />
 
                 {total > 1 ? (
@@ -111,7 +111,7 @@ export function ExperienceEntry({
                       type="button"
                       onClick={() => step(-1)}
                       aria-label="Dokumentasi sebelumnya"
-                      className="absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center border border-white/20 bg-black/60 text-white/80 backdrop-blur-sm transition-colors hover:border-brand hover:text-brand sm:left-4 sm:size-10"
+                      className="absolute top-1/2 left-3 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-black/40 text-white/75 backdrop-blur-md transition-colors hover:border-brand hover:text-brand sm:left-5 sm:size-10"
                     >
                       <ArrowLeft className="size-4" />
                     </button>
@@ -119,14 +119,14 @@ export function ExperienceEntry({
                       type="button"
                       onClick={() => step(1)}
                       aria-label="Dokumentasi berikutnya"
-                      className="absolute top-1/2 right-2 grid size-9 -translate-y-1/2 place-items-center border border-white/20 bg-black/60 text-white/80 backdrop-blur-sm transition-colors hover:border-brand hover:text-brand sm:right-4 sm:size-10"
+                      className="absolute top-1/2 right-3 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-black/40 text-white/75 backdrop-blur-md transition-colors hover:border-brand hover:text-brand sm:right-5 sm:size-10"
                     >
                       <ArrowRight className="size-4" />
                     </button>
                   </>
                 ) : null}
 
-                <span className="absolute bottom-2 left-2 border border-white/15 bg-black/70 px-2 py-1 font-mono text-[0.55rem] tracking-[0.14em] text-brand backdrop-blur-sm">
+                <span className="absolute bottom-3 left-3 border border-white/15 bg-black/55 px-2 py-1 font-mono text-[0.55rem] tracking-[0.14em] text-brand backdrop-blur-md sm:bottom-4 sm:left-4">
                   {pad(photoIndex + 1)}
                   <span className="text-white/45"> / {pad(total)}</span>
                 </span>
@@ -136,14 +136,14 @@ export function ExperienceEntry({
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Buka foto ukuran penuh"
-                  className="absolute top-2 left-2 grid size-8 place-items-center border border-white/15 bg-black/70 text-white/60 backdrop-blur-sm transition-colors hover:border-brand hover:text-brand"
+                  className="absolute top-3 left-3 grid size-8 place-items-center rounded-full border border-white/15 bg-black/45 text-white/65 backdrop-blur-md transition-colors hover:border-brand hover:text-brand sm:top-4 sm:left-4 sm:size-9"
                 >
                   <Maximize2 className="size-3.5" />
                 </a>
               </div>
 
               {total > 1 ? (
-                <div className="flex flex-wrap justify-center gap-2 px-3 py-3">
+                <div className="flex flex-wrap justify-center gap-2 px-3 pt-4 pb-1">
                   {photos.map((src, thumbIndex) => (
                     <button
                       key={src}
@@ -151,22 +151,23 @@ export function ExperienceEntry({
                       onClick={() => setPhotoIndex(thumbIndex)}
                       aria-label={`Tampilkan dokumentasi ${thumbIndex + 1}`}
                       aria-current={thumbIndex === photoIndex}
-                      className={`relative size-11 shrink-0 overflow-hidden border transition-colors sm:size-14 ${
+                      className={`relative size-12 shrink-0 overflow-hidden rounded-lg border-2 transition-all sm:size-14 ${
                         thumbIndex === photoIndex
-                          ? "border-brand"
-                          : "border-white/10 hover:border-white/35"
+                          ? "border-brand opacity-100 shadow-[0_0_20px_-4px_rgba(229,9,20,0.6)]"
+                          : "border-white/10 opacity-70 hover:border-white/30 hover:opacity-100"
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={src}
                         alt=""
-                        className="absolute inset-0 size-full object-contain"
+                        className="absolute inset-0 size-full object-cover"
                       />
                     </button>
                   ))}
                 </div>
               ) : null}
+              <div className="mx-5 mt-4 h-px bg-white/10 sm:mx-10" />
             </div>
           ) : null}
 
