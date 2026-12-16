@@ -97,12 +97,12 @@ export function ExperienceEntry({
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-color:rgba(255,255,255,0.16)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-white/15 [&::-webkit-scrollbar-track]:bg-transparent">
           {total > 0 ? (
             <div className="border-b border-white/10">
-              <div className="relative aspect-[4/3] w-full sm:aspect-auto sm:h-[50vh]">
+              <div className="relative flex w-full items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photos[photoIndex]}
                   alt={`${experience.role} — dokumentasi ${photoIndex + 1}`}
-                  className="absolute inset-0 size-full object-contain p-2 sm:p-4"
+                  className="block h-auto max-h-[42dvh] w-auto max-w-full sm:max-h-[50dvh]"
                 />
 
                 {total > 1 ? (
