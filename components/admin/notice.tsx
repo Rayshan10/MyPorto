@@ -53,7 +53,7 @@ export function AdminNotice({
       )}
     >
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
-      <div className="min-w-0 flex-1 break-words">
+      <div className="min-w-0 flex-1 wrap-break-word">
         {title ? <p className="font-medium">{title}</p> : null}
         <div className={cn(title && "mt-1 opacity-90")}>{children}</div>
       </div>

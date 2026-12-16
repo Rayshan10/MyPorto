@@ -95,7 +95,7 @@ export function ProjectSlider({ project }: { project: Project }) {
     return (
       <div className="mx-auto mt-10 max-w-5xl">
         <div
-          className="grain relative aspect-[4/3] overflow-hidden border border-brand bg-[#0b0b0b] sm:aspect-[16/9]"
+          className="grain relative aspect-4/3 overflow-hidden border border-brand bg-[#0b0b0b] sm:aspect-video"
           aria-hidden
         >
           <div
@@ -129,7 +129,7 @@ export function ProjectSlider({ project }: { project: Project }) {
         onKeyDown={onKeyDown}
         className="group/slider relative select-none overflow-hidden border border-brand bg-[#0b0b0b] outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
-        <div className="grain relative aspect-[4/3] sm:aspect-[16/9]">
+        <div className="grain relative aspect-4/3 sm:aspect-video">
           <Image
             key={current}
             src={current}

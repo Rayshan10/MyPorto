@@ -5,8 +5,8 @@ export function SectionDecor() {
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
       {/* Aksen garis tipis di tepi kiri dan kanan. */}
-      <span className="absolute bottom-10 left-0 hidden h-28 w-px bg-gradient-to-b from-transparent via-brand/45 to-transparent lg:block" />
-      <span className="absolute right-0 bottom-12 hidden h-px w-24 bg-gradient-to-r from-transparent to-white/20 lg:block" />
+      <span className="absolute bottom-10 left-0 hidden h-28 w-px bg-linear-to-b from-transparent via-brand/45 to-transparent lg:block" />
+      <span className="absolute right-0 bottom-12 hidden h-px w-24 bg-linear-to-r from-transparent to-white/20 lg:block" />
     </div>
   );
 }

@@ -61,7 +61,7 @@ export function ProjectPager({ projects }: { projects: Project[] }) {
                 aria-current={number === current ? "page" : undefined}
                 aria-label={`Halaman ${number}`}
                 className={cn(
-                  "h-8 min-w-8 border px-2 font-mono text-[0.62rem] tracking-[0.1em] transition-colors",
+                  "h-8 min-w-8 border px-2 font-mono text-[0.62rem] tracking-widest transition-colors",
                   number === current
                     ? "border-brand bg-brand text-brand-foreground"
                     : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground",

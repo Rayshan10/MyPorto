@@ -57,7 +57,7 @@ export async function ContactSection() {
         <div className="mt-12 grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
           {/* Saluran */}
           <Reveal>
-            <div className="flex items-center gap-3.5 rounded-2xl border border-emerald-500/10 bg-emerald-500/[0.06] px-5 py-4">
+            <div className="flex items-center gap-3.5 rounded-2xl border border-emerald-500/10 bg-emerald-500/6 px-5 py-4">
               <span
                 aria-hidden
                 className="size-2.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_12px_2px_rgba(52,211,153,0.45)]"
@@ -86,9 +86,9 @@ export async function ContactSection() {
                         : undefined
                     }
                     rel="noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-[#121212] px-4 py-3.5 transition-colors duration-300 hover:border-brand/45 hover:bg-white/[0.03]"
+                    className="group flex items-center gap-4 rounded-2xl border border-white/6 bg-[#121212] px-4 py-3.5 transition-colors duration-300 hover:border-brand/45 hover:bg-white/3"
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white/70 transition-colors duration-300 group-hover:border-brand/50 group-hover:text-brand">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/4 text-white/70 transition-colors duration-300 group-hover:border-brand/50 group-hover:text-brand">
                       <Icon className="size-4" />
                     </span>
                     <span className="min-w-0">
@@ -113,7 +113,7 @@ export async function ContactSection() {
 
           {/* Formulir */}
           <Reveal delay={0.08}>
-            <div className="rounded-2xl border border-white/[0.06] bg-[#111111] p-5 sm:p-7">
+            <div className="rounded-2xl border border-white/6 bg-[#111111] p-5 sm:p-7">
               <h3 className="text-base font-semibold text-white">
                 Kirim pesan
               </h3>

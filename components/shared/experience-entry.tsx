@@ -277,7 +277,7 @@ export function ExperienceEntry({
 
   return (
     <>
-      <article className="group relative grid gap-6 border-b border-border py-10 pl-7 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-brand/45 hover:bg-white/[0.025] hover:shadow-[0_26px_60px_-30px_rgba(229,9,20,0.5)] md:grid-cols-[210px_1fr] md:gap-12 md:pl-10">
+      <article className="group relative grid gap-6 border-b border-border py-10 pl-7 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-brand/45 hover:bg-white/2.5 hover:shadow-[0_26px_60px_-30px_rgba(229,9,20,0.5)] md:grid-cols-[210px_1fr] md:gap-12 md:pl-10">
         {/* Garis waktu */}
         <span
           aria-hidden
@@ -341,7 +341,7 @@ export function ExperienceEntry({
           type="button"
           onClick={openDialog}
           aria-label={`Lihat detail ${experience.role} di ${experience.company}`}
-          className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
+          className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
         />
       </article>
 

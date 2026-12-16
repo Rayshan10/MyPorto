@@ -39,7 +39,7 @@ export async function SkillsSection() {
             {groups.map((group, index) => (
               <div
                 key={group.category}
-                className="group bg-background p-5 transition-colors duration-300 hover:bg-brand/[0.04] sm:p-6"
+                className="group bg-background p-5 transition-colors duration-300 hover:bg-brand/4 sm:p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="flex items-center gap-2.5 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-foreground">

@@ -170,7 +170,7 @@ export function CertificationCarousel({
               type="button"
               onClick={() => setLightbox(null)}
               aria-label="Tutup sertifikat"
-              className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 transition-colors hover:border-brand hover:text-brand sm:size-10"
+              className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/4 text-white/70 transition-colors hover:border-brand hover:text-brand sm:size-10"
             >
               <X className="size-4" />
             </button>
@@ -263,7 +263,7 @@ export function CertificationCarousel({
             className="group flex shrink-0 basis-[86%] snap-start flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#111111] text-left transition-all duration-300 hover:-translate-y-1 hover:border-brand/45 hover:shadow-[0_24px_60px_-28px_rgba(229,9,20,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:basis-[calc(50%-0.625rem)] lg:basis-[calc(31%-0.8rem)]"
           >
             {/* Foto sertifikat */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#1e1e1e] via-[#151515] to-[#0d0d0d]">
+            <div className="relative aspect-16/10 w-full overflow-hidden bg-linear-to-br from-[#1e1e1e] via-[#151515] to-[#0d0d0d]">
               {item.image_url ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
@@ -282,7 +282,7 @@ export function CertificationCarousel({
             {/* Keterangan */}
             <div className="flex flex-1 flex-col px-4 pt-4 pb-5 sm:px-5">
               <div className="flex items-center gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.05] text-white/65">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/65">
                   <Award className="size-4" />
                 </span>
                 <div className="min-w-0">
@@ -307,7 +307,7 @@ export function CertificationCarousel({
               ) : null}
 
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-white/70">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/3 px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-white/70">
                   <ShieldCheck className="size-3.5" />
                   Verifikasi
                 </span>

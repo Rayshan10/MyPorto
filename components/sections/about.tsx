@@ -52,7 +52,7 @@ export async function About() {
 
         {/* Foto formal */}
         <Reveal delay={0.1}>
-          <figure className="relative mx-auto w-full max-w-[20rem] sm:max-w-[22rem] lg:mr-0 lg:ml-auto lg:max-w-[22rem]">
+          <figure className="relative mx-auto w-full max-w-[20rem] sm:max-w-88 lg:mr-0 lg:ml-auto lg:max-w-88">
             {/* Dekorasi di belakang foto */}
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
               <div
@@ -81,7 +81,7 @@ export async function About() {
               <div className="absolute -bottom-4 left-10 h-[2px] w-10 bg-brand/50" />
             </div>
 
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-border bg-card shadow-[var(--photo-shadow)]">
+            <div className="relative aspect-4/5 w-full overflow-hidden border border-border bg-card shadow-(--photo-shadow)">
               <Image
                 src={photo}
                 alt={`Foto formal ${profile.full_name}`}
@@ -91,7 +91,7 @@ export async function About() {
               />
               <div
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-background/25 via-transparent to-transparent"
+                className="absolute inset-0 bg-linear-to-t from-background/25 via-transparent to-transparent"
               />
               <div aria-hidden className="grain absolute inset-0" />
             </div>

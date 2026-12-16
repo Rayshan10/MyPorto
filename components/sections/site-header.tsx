@@ -87,7 +87,7 @@ export function SiteHeader({ cvUrl }: { cvUrl?: string | null }) {
           onClick={() => setOpen(false)}
           aria-label="Rayshan Gani Putra — beranda"
         >
-          <span className="font-display text-[2rem] font-extrabold leading-none tracking-[-0.1em] text-foreground">
+          <span className="font-display text-[2rem] font-extrabold leading-none -tracking-widest text-foreground">
             RG<span className="text-brand">.</span>
           </span>
           <span className="hidden h-7 w-px bg-border sm:block" aria-hidden />
@@ -137,7 +137,7 @@ export function SiteHeader({ cvUrl }: { cvUrl?: string | null }) {
               target="_blank"
               rel="noreferrer"
               download
-              className="group inline-flex h-10 items-center gap-2 rounded-full border border-brand/50 bg-brand/[0.08] px-3.5 text-[0.8rem] font-semibold text-foreground transition-all duration-300 hover:border-brand hover:bg-brand hover:text-white sm:px-4 sm:text-[0.85rem]"
+              className="group inline-flex h-10 items-center gap-2 rounded-full border border-brand/50 bg-brand/8 px-3.5 text-[0.8rem] font-semibold text-foreground transition-all duration-300 hover:border-brand hover:bg-brand hover:text-white sm:px-4 sm:text-[0.85rem]"
             >
               <Download className="size-3.5 text-brand transition-colors duration-300 group-hover:text-white" />
               <span className="sm:hidden">CV</span>

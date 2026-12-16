@@ -226,7 +226,7 @@ export function CertificationForm({
                   <input
                     type="checkbox"
                     name="remove_image"
-                    className="size-3.5 accent-[var(--primary)]"
+                    className="size-3.5 accent-(--primary)"
                   />
                   Hapus foto
                 </label>

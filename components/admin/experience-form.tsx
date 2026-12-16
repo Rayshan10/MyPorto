@@ -203,7 +203,7 @@ export function ExperienceForm({
                   width={320}
                   height={240}
                   unoptimized
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-4/3 w-full object-cover"
                 />
                 <span className="flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground">
                   <input

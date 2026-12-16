@@ -57,7 +57,7 @@ export default async function AdminMessagesPage() {
                 "rounded-xl border bg-card p-4",
                 message.is_read
                   ? "border-border"
-                  : "border-primary/30 bg-primary/[0.03]",
+                  : "border-primary/30 bg-primary/3",
               )}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">

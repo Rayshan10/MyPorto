@@ -54,8 +54,8 @@ export async function Hero() {
         </div>
 
         <div className="hero-scrim absolute inset-0 lg:hidden" />
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-background/85 via-background/40 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-background via-background/50 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-44 bg-linear-to-b from-background/85 via-background/40 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-background via-background/50 to-transparent" />
 
         <div className="dither absolute inset-0" />
 
@@ -64,7 +64,7 @@ export async function Hero() {
 
       <div className="relative">
         <div className="container-page relative flex min-h-svh flex-col justify-center pt-[clamp(6.5rem,20vh,13rem)] pb-[clamp(2rem,4.5vh,3rem)] lg:pt-[clamp(6.5rem,25vh,13rem)]">
-          <div className="max-w-[40rem] sm:max-w-[31rem] lg:max-w-[40rem]">
+          <div className="max-w-160 sm:max-w-124 lg:max-w-160">
             <Reveal>
               <p className="flex items-center gap-4 text-[clamp(1.1rem,min(1.5vw,2.7vh),1.65rem)] text-foreground/80 sm:gap-5">
                 <span className="h-[2px] w-16 bg-brand sm:w-20" aria-hidden />
@@ -86,7 +86,7 @@ export async function Hero() {
                 <span className="text-muted-foreground">Developer</span>
               </p>
 
-              <p className="mt-[clamp(0.5rem,4.2vh,2.6rem)] max-w-[545px] text-[clamp(0.95rem,min(1.3vw,2.3vh),1.35rem)] leading-[1.5] text-muted-foreground">
+              <p className="mt-[clamp(0.5rem,4.2vh,2.6rem)] max-w-[545px] text-[clamp(0.95rem,min(1.3vw,2.3vh),1.35rem)] leading-normal text-muted-foreground">
                 An Informatics Engineering Graduate who is passionate about
                 building web applications and exploring modern technologies.
               </p>
