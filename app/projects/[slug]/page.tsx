@@ -94,39 +94,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </header>
 
-          {project.metrics.length > 0 ? (
-            <section
-              aria-label="Hasil terukur"
-              className="mx-auto mt-8 max-w-5xl border border-brand/30 bg-[#0b0b0b]"
-            >
-              <div className="flex items-center justify-between border-b border-brand/25 px-4 py-2.5 font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground">
-                <span className="inline-flex items-center gap-2">
-                  <span className="h-px w-5 bg-brand" aria-hidden />
-                  Hasil terukur
-                </span>
-                <span className="text-brand">
-                  ({String(project.metrics.length).padStart(2, "0")})
-                </span>
-              </div>
-
-              <dl className="flex flex-col gap-px bg-brand/20 sm:flex-row">
-                {project.metrics.map((metric) => (
-                  <div
-                    key={`${metric.label}-${metric.value}`}
-                    className="flex-1 bg-[#0b0b0b] px-4 py-5"
-                  >
-                    <dt className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-muted-foreground">
-                      {metric.label}
-                    </dt>
-                    <dd className="display mt-2 text-3xl text-brand tabular-nums sm:text-4xl">
-                      {metric.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ) : null}
-
           <ProjectSlider project={project} />
 
           <div className="mx-auto mt-5 flex max-w-5xl flex-wrap justify-center gap-3">
