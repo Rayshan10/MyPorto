@@ -32,7 +32,7 @@ export async function ContactSection() {
 
   return (
     <section id="kontak" className="section">
-      <SectionDecor index="06" />
+      <SectionDecor />
       <div className="container-page">
         <Reveal>
           <SectionHeading

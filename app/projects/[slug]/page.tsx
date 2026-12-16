@@ -74,13 +74,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </Link>
 
           <header className="relative isolate mt-8">
-            <span
-              aria-hidden
-              className="watermark-num pointer-events-none absolute -top-14 right-0 -z-10 hidden text-[15rem] sm:block lg:-top-24 lg:text-[21rem]"
-            >
-              {project.year}
-            </span>
-
             <div className="flex items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted-foreground">
               <span className="text-brand">{project.year}</span>
               <span className="h-px w-8 bg-brand/40" aria-hidden />

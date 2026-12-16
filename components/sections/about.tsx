@@ -11,7 +11,7 @@ export async function About() {
 
   return (
     <section id="tentang" className="section lg:py-20">
-      <SectionDecor index="01" />
+      <SectionDecor />
       <div className="container-page grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         {/* Narasi */}
         <Reveal className="flex flex-col">

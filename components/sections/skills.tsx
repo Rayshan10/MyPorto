@@ -9,7 +9,7 @@ export async function SkillsSection() {
 
   return (
     <section id="keahlian" className="section">
-      <SectionDecor index="04" />
+      <SectionDecor />
       <div className="container-page">
         <Reveal>
           <SectionHeading

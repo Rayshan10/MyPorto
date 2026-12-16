@@ -9,7 +9,7 @@ export async function ProjectsSection() {
 
   return (
     <section id="proyek" className="section">
-      <SectionDecor index="03" />
+      <SectionDecor />
       <div className="container-page">
         <Reveal>
           <SectionHeading

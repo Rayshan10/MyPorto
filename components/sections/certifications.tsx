@@ -9,7 +9,7 @@ export async function CertificationsSection() {
 
   return (
     <section id="sertifikasi" className="section">
-      <SectionDecor index="05" />
+      <SectionDecor />
       <div className="container-page">
         <Reveal>
           <SectionHeading

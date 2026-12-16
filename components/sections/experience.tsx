@@ -9,7 +9,7 @@ export async function ExperienceSection() {
 
   return (
     <section id="pengalaman" className="section">
-      <SectionDecor index="02" />
+      <SectionDecor />
       <div className="container-page">
         <Reveal>
           <SectionHeading

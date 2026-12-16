@@ -232,16 +232,6 @@
     );
   }
 
-  .watermark-num {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.07em;
-    line-height: 0.78;
-    color: rgba(255, 255, 255, 0.022);
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.055);
-    user-select: none;
-  }
-
   .ambient-orb {
     animation: ambient-drift 26s ease-in-out infinite alternate;
     will-change: transform;
