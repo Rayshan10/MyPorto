@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, FileText, Mail, MapPin } from "lucide-react";
 import { getProfile } from "@/lib/data";
 import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons";
 import { Reveal } from "@/components/shared/reveal";
@@ -28,6 +28,16 @@ export async function ContactSection() {
       href: profile.github_url,
       icon: GithubIcon,
     },
+    ...(profile.cv_url
+      ? [
+          {
+            label: "Curriculum Vitae",
+            value: "CV Rayshan Gani Putra · PDF",
+            href: profile.cv_url,
+            icon: FileText,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -70,7 +80,10 @@ export async function ContactSection() {
                     key={channel.label}
                     href={channel.href}
                     target={
-                      channel.href.startsWith("http") ? "_blank" : undefined
+                      channel.href.startsWith("http") ||
+                      channel.href.endsWith(".pdf")
+                        ? "_blank"
+                        : undefined
                     }
                     rel="noreferrer"
                     className="group flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-[#121212] px-4 py-3.5 transition-colors duration-300 hover:border-brand/45 hover:bg-white/[0.03]"

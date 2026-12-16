@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { getProfile } from "@/lib/data";
 import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons";
 import { Reveal } from "@/components/shared/reveal";
@@ -107,6 +107,18 @@ export async function Hero() {
                 >
                   About Me
                 </a>
+                {profile.cv_url ? (
+                  <a
+                    href={profile.cv_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    download
+                    className="group inline-flex h-[clamp(3rem,6.6vh,4rem)] items-center gap-2.5 rounded-full border border-brand/45 bg-brand/[0.07] px-6 text-[0.95rem] font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-brand/15 lg:px-8 lg:text-[1.05rem]"
+                  >
+                    <Download className="size-4 text-brand transition-transform duration-300 group-hover:translate-y-0.5" />
+                    Unduh CV
+                  </a>
+                ) : null}
               </div>
             </Reveal>
 

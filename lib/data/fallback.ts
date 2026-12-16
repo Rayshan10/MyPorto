@@ -75,7 +75,7 @@ export const fallbackProfile: Profile = {
   linkedin_url: "https://www.linkedin.com/in/rayshannn/",
   github_url: "https://github.com/Rayshan10",
   photo_url: null,
-  cv_url: null,
+  cv_url: "/cv/CV-Rayshan-Gani-Putra.pdf",
   availability: "Terbuka untuk peluang full-time",
 };
 

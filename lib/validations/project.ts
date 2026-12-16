@@ -70,5 +70,6 @@ export const profileSchema = z.object({
   email: z.string().trim().email("Email tidak valid.").or(z.literal("")),
   linkedin_url: z.string().trim().url("URL LinkedIn tidak valid.").or(z.literal("")),
   github_url: z.string().trim().url("URL GitHub tidak valid.").or(z.literal("")),
+  cv_url: z.string().trim().url("URL CV tidak valid.").optional().or(z.literal("")),
   availability: z.string().trim().default(""),
 });

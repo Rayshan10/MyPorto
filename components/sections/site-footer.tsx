@@ -51,6 +51,16 @@ export async function SiteFooter() {
             >
               Email
             </a>
+            {profile.cv_url ? (
+              <a
+                href={profile.cv_url}
+                target="_blank"
+                rel="noreferrer"
+                className="link-underline transition-colors hover:text-brand"
+              >
+                CV
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

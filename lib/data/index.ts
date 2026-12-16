@@ -72,7 +72,10 @@ function mapProfile(row: Row): Profile {
     linkedin_url: asString(row.linkedin_url, fallbackProfile.linkedin_url),
     github_url: asString(row.github_url, fallbackProfile.github_url),
     photo_url: typeof row.photo_url === "string" ? row.photo_url : null,
-    cv_url: typeof row.cv_url === "string" ? row.cv_url : null,
+    cv_url:
+      typeof row.cv_url === "string" && row.cv_url
+        ? row.cv_url
+        : fallbackProfile.cv_url,
     availability: asString(row.availability, fallbackProfile.availability),
   };
 }

@@ -16,6 +16,7 @@ export type ProfileFormValues = {
   email: string;
   linkedin_url: string;
   github_url: string;
+  cv_url: string;
   availability: string;
 };
 
@@ -91,6 +92,22 @@ export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
               defaultValue={profile.github_url}
             />
           </Field>
+
+          <div className="sm:col-span-2">
+            <Field
+              label="URL CV (PDF)"
+              htmlFor="cv_url"
+              hint="Tautan publik ke berkas PDF CV — dipakai tombol Unduh CV di hero, kontak, dan footer."
+            >
+              <Input
+                id="cv_url"
+                name="cv_url"
+                type="url"
+                defaultValue={profile.cv_url}
+                placeholder="https://.../CV-Rayshan-Gani-Putra.pdf"
+              />
+            </Field>
+          </div>
 
           <div className="sm:col-span-2">
             <Field

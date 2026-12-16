@@ -297,6 +297,7 @@ export async function saveProfile(
     email: formData.get("email"),
     linkedin_url: formData.get("linkedin_url"),
     github_url: formData.get("github_url"),
+    cv_url: formData.get("cv_url"),
     availability: formData.get("availability"),
   });
 
@@ -314,6 +315,7 @@ export async function saveProfile(
     email: parsed.data.email || null,
     linkedin_url: parsed.data.linkedin_url || null,
     github_url: parsed.data.github_url || null,
+    cv_url: parsed.data.cv_url || null,
     availability: parsed.data.availability,
   };
 
