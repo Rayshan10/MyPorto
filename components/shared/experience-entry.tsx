@@ -74,7 +74,7 @@ export function ExperienceEntry({
         tabIndex={-1}
         aria-hidden
         onClick={close}
-        className="absolute inset-0 cursor-default bg-black/85 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-black/55 backdrop-blur-[2px]"
       />
 
       <div
