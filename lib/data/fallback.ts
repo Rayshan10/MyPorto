@@ -59,6 +59,11 @@ export type Certification = {
   issuer: string;
   issued_at: string;
   credential_url: string | null;
+  description: string;
+  credential_id: string;
+  score: string | null;
+  image_url: string | null;
+  sort_order: number;
 };
 
 export const fallbackProfile: Profile = {
@@ -357,29 +362,91 @@ export const fallbackSkills: SkillGroup[] = [
   },
 ];
 
+const certBase = "https://xnrwzicdpzrjarfqjtfk.supabase.co/storage/v1/object/public/portfolio/certifications";
+
 export const fallbackCertifications: Certification[] = [
   {
-    name: "Teknisi Muda Jaringan Komputer",
-    issuer: "BNSP",
-    issued_at: "2026-10-01",
+    name: "AI Productivity and AI API Integration for Developers",
+    issuer: "Hacktiv8 Indonesia",
+    issued_at: "2026-10-27",
     credential_url: null,
+    description:
+      "Program Maju Bareng AI oleh Hacktiv8 — 10 jam pembelajaran produktivitas AI dan integrasi API AI untuk developer, ditutup dengan proyek akhir.",
+    credential_id: "12410/H8/CSR/MBA2/X/2026",
+    score: null,
+    image_url: `${certBase}/majubareng-ai-productivity.webp`,
+    sort_order: 0,
+  },
+  {
+    name: "Teknisi Muda Jaringan Komputer",
+    issuer: "BNSP — LSP Universitas Logistik dan Bisnis Internasional",
+    issued_at: "2026-10-29",
+    credential_url: null,
+    description:
+      "Sertifikat kompetensi bidang Jaringan Komputer yang diakui BNSP, berlaku tiga tahun sejak diterbitkan.",
+    credential_id: "No. Reg. JIK.215.00062.2026",
+    score: null,
+    image_url: `${certBase}/bnsp-teknisi-jaringan.webp`,
+    sort_order: 1,
   },
   {
     name: "AI Agent for Programming",
-    issuer: "Hacktiv8 Indonesia",
-    issued_at: "2026-07-01",
+    issuer: "Hacktiv8 Indonesia × IBM SkillsBuild",
+    issued_at: "2026-07-28",
     credential_url: null,
+    description:
+      "Program IBM SkillsBuild University Education — 9 jam pembelajaran pengembangan AI agent untuk pemrograman, dengan proyek akhir.",
+    credential_id: "01896/H8/CSR/ISUE/V/2026",
+    score: null,
+    image_url: `${certBase}/hacktiv8-ai-agent.webp`,
+    sort_order: 2,
+  },
+  {
+    name: "Surat Keterangan Kuliah Praktik Kerja",
+    issuer: "Dinas Cipta Karya, Bina Konstruksi dan Tata Ruang Kota Bandung",
+    issued_at: "2026-07-08",
+    credential_url: null,
+    description:
+      "Keterangan selesai melaksanakan Kuliah Praktik Kerja sebagai pengembang backend SiAdit, 9 Maret – 12 Juni 2026.",
+    credential_id: "B/PK.03.04.05/3351-DICIPTABINTAR/VI/2026",
+    score: null,
+    image_url: `${certBase}/magang-dinas-cipta-karya.webp`,
+    sort_order: 3,
+  },
+  {
+    name: "Sertifikat Penghargaan Ketua Umum HIMATIF",
+    issuer: "HIMATIF Universitas Logistik dan Bisnis Internasional",
+    issued_at: "2026-06-23",
+    credential_url: null,
+    description:
+      "Penghargaan atas dedikasi menjabat sebagai Ketua Umum Himpunan Mahasiswa Teknik Informatika periode 2025/2026.",
+    credential_id: "001/PENG/DEMISIONER/HIMATIF-23/ULBI/VII/2026",
+    score: null,
+    image_url: `${certBase}/himatif-penghargaan.webp`,
+    sort_order: 4,
   },
   {
     name: "BC400 — Introduction to the ABAP Workbench",
     issuer: "SAP University Partnership Program",
-    issued_at: "2025-07-01",
+    issued_at: "2025-07-21",
     credential_url: null,
+    description:
+      "Kursus SAP University Partnership Program melalui EDUGATE — dasar-dasar pemrograman dan ABAP Workbench.",
+    credential_id: "SAP ID 613230036",
+    score: null,
+    image_url: `${certBase}/sap-bc400.webp`,
+    sort_order: 5,
   },
   {
     name: "SAP01 — SAP Overview",
     issuer: "SAP University Partnership Program",
-    issued_at: "2024-01-01",
+    issued_at: "2024-01-22",
     credential_url: null,
+    description:
+      "Kursus pengenalan ekosistem dan modul SAP melalui SAP University Partnership Program di EDUGATE.",
+    credential_id: "SAP ID 613230036",
+    score: null,
+    image_url: `${certBase}/sap-overview.webp`,
+    sort_order: 6,
   },
 ];

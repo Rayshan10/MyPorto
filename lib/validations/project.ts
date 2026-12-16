@@ -56,6 +56,9 @@ export const certificationSchema = z.object({
   issuer: z.string().trim().min(2, "Penerbit wajib diisi."),
   issued_at: z.string().trim().optional().or(z.literal("")),
   credential_url: z.string().trim().url("URL tidak valid.").optional().or(z.literal("")),
+  description: z.string().trim().max(400, "Deskripsi maksimal 400 karakter.").optional().or(z.literal("")),
+  credential_id: z.string().trim().max(120, "ID kredensial maksimal 120 karakter.").optional().or(z.literal("")),
+  score: z.string().trim().max(40, "Nilai maksimal 40 karakter.").optional().or(z.literal("")),
   sort_order: z.coerce.number().int().default(0),
 });
 

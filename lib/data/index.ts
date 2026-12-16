@@ -205,13 +205,42 @@ export async function getCertifications(): Promise<Certification[]> {
 
     if (!data || data.length === 0) return fallbackCertifications;
 
-    return (data as Row[]).map((row) => ({
-      name: asString(row.name),
-      issuer: asString(row.issuer),
-      issued_at: asString(row.issued_at),
-      credential_url:
-        typeof row.credential_url === "string" ? row.credential_url : null,
-    }));
+    const catalog = new Map(
+      fallbackCertifications.map((item) => [item.name.toLowerCase(), item]),
+    );
+
+    const rows = (data as Row[]).map((row) => {
+      const name = asString(row.name);
+      const extra = catalog.get(name.toLowerCase());
+      // Bila migrasi 0006 belum dijalankan, lengkapi kolom baru dari katalog.
+      const legacy = !asString(row.description);
+
+      return {
+        name,
+        issuer: asString(row.issuer) || extra?.issuer || "",
+        issued_at: asString(row.issued_at) || extra?.issued_at || "",
+        credential_url:
+          typeof row.credential_url === "string"
+            ? row.credential_url
+            : (extra?.credential_url ?? null),
+        description: asString(row.description) || extra?.description || "",
+        credential_id: asString(row.credential_id) || extra?.credential_id || "",
+        score: asString(row.score) || extra?.score || null,
+        image_url: asString(row.file_url) || extra?.image_url || null,
+        sort_order:
+          legacy && extra ? extra.sort_order : Number(row.sort_order) || 0,
+      } satisfies Certification;
+    });
+
+    const present = new Set(rows.map((row) => row.name.toLowerCase()));
+    for (const extra of fallbackCertifications) {
+      if (!present.has(extra.name.toLowerCase())) rows.push(extra);
+    }
+
+    return rows.sort(
+      (a, b) =>
+        a.sort_order - b.sort_order || b.issued_at.localeCompare(a.issued_at),
+    );
   } catch {
     return fallbackCertifications;
   }

@@ -227,6 +227,9 @@ export async function saveCertification(
     issuer: formData.get("issuer"),
     issued_at: formData.get("issued_at"),
     credential_url: formData.get("credential_url"),
+    description: formData.get("description") ?? "",
+    credential_id: formData.get("credential_id") ?? "",
+    score: formData.get("score") ?? "",
     sort_order: formData.get("sort_order") ?? 0,
   });
 
@@ -241,12 +244,27 @@ export async function saveCertification(
     issuer: parsed.data.issuer,
     issued_at: parsed.data.issued_at || null,
     credential_url: parsed.data.credential_url || null,
+    description: parsed.data.description || null,
+    credential_id: parsed.data.credential_id || null,
+    score: parsed.data.score || null,
     sort_order: parsed.data.sort_order,
   };
 
-  const { error } = id
-    ? await supabase.from("certifications").update(payload).eq("id", id)
-    : await supabase.from("certifications").insert(payload);
+  const save = (data: Partial<typeof payload>) =>
+    id
+      ? supabase.from("certifications").update(data).eq("id", id)
+      : supabase.from("certifications").insert(data);
+
+  let { error } = await save(payload);
+
+  // Kolom description/credential_id/score belum ada bila migrasi 0006 belum dijalankan.
+  if (error?.code === "PGRST204") {
+    const withoutNewColumns = { ...payload };
+    delete (withoutNewColumns as { description?: unknown }).description;
+    delete (withoutNewColumns as { credential_id?: unknown }).credential_id;
+    delete (withoutNewColumns as { score?: unknown }).score;
+    ({ error } = await save(withoutNewColumns));
+  }
 
   if (error) return { error: error.message };
 

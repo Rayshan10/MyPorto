@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { saveCertification, saveSkill } from "@/lib/actions/content";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/admin/field";
 import { FormMessage, SubmitButton } from "@/components/admin/form-parts";
 
@@ -74,6 +75,9 @@ export function CertificationForm({
     issuer: string;
     issued_at: string;
     credential_url: string;
+    description: string;
+    credential_id: string;
+    score: string;
     sort_order: number;
   };
 }) {
@@ -128,9 +132,48 @@ export function CertificationForm({
 
         <div className="sm:col-span-2">
           <Field
+            label="Deskripsi singkat"
+            htmlFor="description"
+            hint="Tampil di kartu sertifikat (maks. 400 karakter)."
+          >
+            <Textarea
+              id="description"
+              name="description"
+              rows={3}
+              maxLength={400}
+              defaultValue={certification?.description}
+              placeholder="Program IBM SkillsBuild — 9 jam pembelajaran pengembangan AI agent untuk pemrograman."
+            />
+          </Field>
+        </div>
+
+        <Field label="ID kredensial" htmlFor="credential_id">
+          <Input
+            id="credential_id"
+            name="credential_id"
+            defaultValue={certification?.credential_id}
+            placeholder="12410/H8/CSR/MBA2/X/2026"
+          />
+        </Field>
+
+        <Field
+          label="Nilai / badge"
+          htmlFor="score"
+          hint="Opsional — misalnya 'Nilai 94.98%'."
+        >
+          <Input
+            id="score"
+            name="score"
+            defaultValue={certification?.score}
+            placeholder="Nilai 94.98%"
+          />
+        </Field>
+
+        <div className="sm:col-span-2">
+          <Field
             label="URL kredensial"
             htmlFor="credential_url"
-            hint="Opsional — tautan sertifikat digital."
+            hint="Opsional - tautan sertifikat digital."
           >
             <Input
               id="credential_url"

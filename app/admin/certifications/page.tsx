@@ -67,6 +67,9 @@ export default async function AdminCertificationsPage({
                   issuer: editing.issuer ?? "",
                   issued_at: editing.issued_at ?? "",
                   credential_url: editing.credential_url ?? "",
+                  description: editing.description ?? "",
+                  credential_id: editing.credential_id ?? "",
+                  score: editing.score ?? "",
                   sort_order: editing.sort_order ?? 0,
                 }
               : undefined

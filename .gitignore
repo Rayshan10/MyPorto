@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+.certificate-photos.json
 
 # debug
 npm-debug.log*
