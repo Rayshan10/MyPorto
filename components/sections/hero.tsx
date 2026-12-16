@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { getProfile } from "@/lib/data";
 import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons";
 import { Reveal } from "@/components/shared/reveal";
@@ -144,14 +144,6 @@ export async function Hero() {
               </div>
             </Reveal>
           </div>
-
-          <a
-            href="#tentang"
-            aria-label="Gulir ke bagian tentang"
-            className="float-y absolute right-5 bottom-10 hidden h-14 w-9 place-items-center rounded-full border border-foreground/30 bg-background/30 text-foreground/80 backdrop-blur-sm transition-colors hover:border-brand hover:bg-brand/10 hover:text-brand lg:grid"
-          >
-            <ArrowDown className="size-4" />
-          </a>
         </div>
       </div>
 
