@@ -4,13 +4,16 @@ Personal portfolio of **Rayshan Gani Putra** — fullstack web developer based i
 
 Built as a real fullstack application: the public site and the admin dashboard share one codebase, one database, and one deployment.
 
+**Live site:** [myporto-blue-tau.vercel.app](https://myporto-blue-tau.vercel.app)
+
 ## Stack
 
-- **Next.js** (App Router) + TypeScript
-- **Tailwind CSS** + shadcn/ui
+- **Next.js 16** (App Router) + TypeScript
+- **Tailwind CSS v4** + shadcn/ui (Radix UI)
 - **Supabase** — Postgres, Auth, Storage
-- **Zod** + React Hook Form for validation
+- **Zod** for validation with React Server Actions
 - **Resend** for contact email notifications
+- **Motion** for animations
 - **Vercel** for deployment
 
 ## Features
@@ -18,14 +21,17 @@ Built as a real fullstack application: the public site and the admin dashboard s
 **Public**
 
 - Hero, about, experience timeline, projects, skills, certifications, contact
-- Project detail pages with problem / solution / outcome breakdown
+- Project detail pages with problem / solution / outcome breakdown and screenshot slider
+- Certification carousel with swipe, autoplay, lightbox, and credential IDs
 - Contact form with validation, spam honeypot, and rate limiting
-- SEO metadata, Open Graph image, sitemap, JSON-LD
+- Dark theme, fully responsive down to 320px
+- SEO metadata, Open Graph / Twitter image, sitemap, JSON-LD
 
 **Admin (`/admin`, protected)**
 
 - CRUD for projects, experiences, skills, certifications, and profile
-- Image and CV upload to Supabase Storage
+- Image, certificate, profile photo, and CV upload to Supabase Storage
+- Images compressed in the browser before upload (WebP, max 2000px)
 - Publish / feature toggles and manual ordering
 - Inbox for contact messages
 
@@ -78,12 +84,27 @@ The script maps `Foto-<Nama>` folders to project slugs, uses `sampul.png` as the
 
 ### Deploy to Vercel
 
+The production site is deployed on Vercel and connected to this GitHub repository, so every push to `main` triggers a production deployment.
+
+Setting it up from scratch:
+
 1. Push the repository to GitHub and import it in Vercel (framework preset: Next.js).
 2. Add every variable from the list above in **Project → Settings → Environment Variables**. Set `NEXT_PUBLIC_SITE_URL` to the production domain (for example `https://rayshan.dev`) so canonical URLs, Open Graph, sitemap, and robots point to the right place.
 3. Deploy. Uploads go to the same Supabase project and are served through the public `portfolio` bucket, so no extra storage configuration is needed.
 4. After the first deploy, test the contact form, admin login, and one image/CV upload on the preview URL before promoting it to production.
 
 Images are compressed in the browser before upload and the server accepts up to 4 MB per file, staying below Vercel's 4.5 MB request limit.
+
+### Maintenance scripts
+
+| Command | Description |
+| --- | --- |
+| `node scripts/upload-project-images.mjs "<folder>"` | Upload project covers + galleries from screenshot folders |
+| `node scripts/upload-experience-photos.mjs "<folder>"` | Upload experience documentation photos |
+| `node scripts/upload-certificate-photos.mjs "<folder>"` | Upload certificate photos to Storage |
+| `node scripts/reorder-experience-photos.mjs` | Normalize experience photo ordering in the database |
+
+All scripts read Supabase credentials from `.env.local` and are safe to re-run.
 
 ## Scripts
 
