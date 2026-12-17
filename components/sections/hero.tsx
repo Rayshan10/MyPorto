@@ -67,7 +67,7 @@ export async function Hero() {
           <div className="max-w-160 sm:max-w-124 lg:max-w-160">
             <Reveal>
               <p className="flex items-center gap-4 text-[clamp(1.1rem,min(1.5vw,2.7vh),1.65rem)] text-foreground/80 sm:gap-5">
-                <span className="h-[2px] w-16 bg-brand sm:w-20" aria-hidden />
+                <span className="h-0.5 w-16 bg-brand sm:w-20" aria-hidden />
                 Hello, I&apos;m
               </p>
             </Reveal>
@@ -86,7 +86,7 @@ export async function Hero() {
                 <span className="text-muted-foreground">Developer</span>
               </p>
 
-              <p className="mt-[clamp(0.5rem,4.2vh,2.6rem)] max-w-[545px] text-[clamp(0.95rem,min(1.3vw,2.3vh),1.35rem)] leading-normal text-muted-foreground">
+              <p className="mt-[clamp(0.5rem,4.2vh,2.6rem)] max-w-136.25 text-[clamp(0.95rem,min(1.3vw,2.3vh),1.35rem)] leading-normal text-muted-foreground">
                 An Informatics Engineering Graduate who is passionate about
                 building web applications and exploring modern technologies.
               </p>

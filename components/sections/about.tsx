@@ -76,9 +76,9 @@ export async function About() {
               />
               <div className="absolute inset-0 translate-x-3 translate-y-3 border border-border" />
               <div className="absolute inset-0 -translate-x-3 -translate-y-3 border border-border/40" />
-              <div className="absolute -left-4 top-14 bottom-14 w-[2px] bg-brand" />
-              <div className="absolute -top-4 right-8 h-[2px] w-16 bg-brand/70" />
-              <div className="absolute -bottom-4 left-10 h-[2px] w-10 bg-brand/50" />
+              <div className="absolute -left-4 top-14 bottom-14 w-0.5 bg-brand" />
+              <div className="absolute -top-4 right-8 h-0.5 w-16 bg-brand/70" />
+              <div className="absolute -bottom-4 left-10 h-0.5 w-10 bg-brand/50" />
             </div>
 
             <div className="relative aspect-4/5 w-full overflow-hidden border border-border bg-card shadow-(--photo-shadow)">

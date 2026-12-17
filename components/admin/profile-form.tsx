@@ -72,7 +72,7 @@ export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
                 <input
                   type="checkbox"
                   name="remove_photo"
-                  className="size-3.5 accent-(--primary)"
+                  className="size-3.5 accent-primary"
                 />
                 Hapus foto unggahan (kembali ke foto bawaan)
               </label>

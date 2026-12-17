@@ -294,7 +294,7 @@ export function ProjectForm({
                 type="checkbox"
                 name="published"
                 defaultChecked={project?.published ?? true}
-                className="size-4 accent-(--primary)"
+                className="size-4 accent-primary"
               />
               Tampilkan di situs publik
             </label>
@@ -303,7 +303,7 @@ export function ProjectForm({
                 type="checkbox"
                 name="featured"
                 defaultChecked={project?.featured ?? false}
-                className="size-4 accent-(--primary)"
+                className="size-4 accent-primary"
               />
               Tandai sebagai proyek unggulan
             </label>
