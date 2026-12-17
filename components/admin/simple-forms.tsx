@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/admin/field";
 import { FormMessage, SubmitButton } from "@/components/admin/form-parts";
+import { useImageCompression } from "@/components/admin/use-image-compression";
 
 export function SkillForm({
   skill,
@@ -84,6 +85,7 @@ export function CertificationForm({
   };
 }) {
   const [state, formAction] = useActionState(saveCertification, {});
+  const image = useImageCompression(2000);
 
   return (
     <form action={formAction} className="space-y-4">
@@ -191,16 +193,28 @@ export function CertificationForm({
           <Field
             label="Foto sertifikat"
             htmlFor="image_file"
-            hint="JPG/PNG/WebP, maksimal 5 MB. Tampil di kartu carousel sertifikasi."
+            hint="JPG/PNG/WebP, maksimal 4 MB. Gambar besar dikompres otomatis. Tampil di kartu carousel sertifikasi."
           >
             <input
               id="image_file"
               name="image_file"
               type="file"
               accept="image/*"
+              onChange={image.onChange}
               className="block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1 file:text-sm"
             />
           </Field>
+
+          {image.busy ? (
+            <p className="mt-2 text-xs text-muted-foreground">
+              Memproses gambar...
+            </p>
+          ) : null}
+          {image.error ? (
+            <div className="mt-3">
+              <FormMessage error={image.error} />
+            </div>
+          ) : null}
 
           <input
             type="hidden"
@@ -236,7 +250,7 @@ export function CertificationForm({
         </div>
       </div>
 
-      <SubmitButton className="w-full sm:w-auto">
+      <SubmitButton className="w-full sm:w-auto" disabled={image.busy}>
         {certification ? "Simpan sertifikasi" : "Tambah sertifikasi"}
       </SubmitButton>
     </form>

@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/admin/field";
 import { FormMessage, SubmitButton } from "@/components/admin/form-parts";
+import { useImageCompression } from "@/components/admin/use-image-compression";
 
 export type ExperienceFormValues = {
   id: string;
@@ -34,6 +35,7 @@ export function ExperienceForm({
   experience?: ExperienceFormValues;
 }) {
   const [state, formAction] = useActionState(saveExperience, {});
+  const images = useImageCompression(1920);
 
   return (
     <form action={formAction} className="space-y-5">
@@ -44,7 +46,9 @@ export function ExperienceForm({
             Kembali
           </Link>
         </Button>
-        <SubmitButton>{experience ? "Simpan perubahan" : "Tambah pengalaman"}</SubmitButton>
+        <SubmitButton disabled={images.busy}>
+          {experience ? "Simpan perubahan" : "Tambah pengalaman"}
+        </SubmitButton>
       </div>
 
       {experience ? <input type="hidden" name="id" value={experience.id} /> : null}
@@ -226,7 +230,7 @@ export function ExperienceForm({
         <Field
           label="Tambah foto"
           htmlFor="photo_files"
-          hint="Bisa pilih beberapa sekaligus. Maksimal 5 MB per foto."
+          hint="Bisa pilih beberapa sekaligus. Maksimal 4 MB per foto; gambar besar dikompres otomatis."
         >
           <input
             id="photo_files"
@@ -234,13 +238,27 @@ export function ExperienceForm({
             type="file"
             accept="image/*"
             multiple
+            onChange={images.onChange}
             className="block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1 file:text-sm"
           />
         </Field>
+
+        {images.busy ? (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Memproses gambar...
+          </p>
+        ) : null}
+        {images.error ? (
+          <div className="mt-3">
+            <FormMessage error={images.error} />
+          </div>
+        ) : null}
       </div>
 
       <div className="flex justify-end">
-        <SubmitButton>{experience ? "Simpan perubahan" : "Tambah pengalaman"}</SubmitButton>
+        <SubmitButton disabled={images.busy}>
+          {experience ? "Simpan perubahan" : "Tambah pengalaman"}
+        </SubmitButton>
       </div>
     </form>
   );

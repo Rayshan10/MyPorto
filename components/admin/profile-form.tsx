@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/admin/field";
 import { FormMessage, SubmitButton } from "@/components/admin/form-parts";
+import { useImageCompression } from "@/components/admin/use-image-compression";
 
 export type ProfileFormValues = {
   id: string;
@@ -24,6 +25,7 @@ export type ProfileFormValues = {
 
 export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
   const [state, formAction] = useActionState(saveProfile, {});
+  const photo = useImageCompression(1600);
   const previewPhoto = profile.photo_url || "/images/foto-formal.webp";
 
   return (
@@ -50,16 +52,22 @@ export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
             <Field
               label="Ganti foto profil"
               htmlFor="photo_file"
-              hint="JPG/PNG/WebP, maksimal 5 MB. Dipakai di bagian Tentang."
+              hint="JPG/PNG/WebP, maksimal 4 MB. Gambar besar dikompres otomatis."
             >
               <input
                 id="photo_file"
                 name="photo_file"
                 type="file"
                 accept="image/*"
+                onChange={photo.onChange}
                 className="block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1 file:text-sm"
               />
             </Field>
+
+            {photo.busy ? (
+              <p className="text-xs text-muted-foreground">Memproses gambar...</p>
+            ) : null}
+            {photo.error ? <FormMessage error={photo.error} /> : null}
 
             <input
               type="hidden"
@@ -150,7 +158,11 @@ export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
           </Field>
 
           <div className="space-y-3 sm:col-span-2">
-            <Field label="URL CV (PDF)" htmlFor="cv_url">
+            <Field
+              label="URL CV (PDF)"
+              htmlFor="cv_url"
+              hint="Kosongkan kolom ini (dan jangan unggah berkas) untuk menyembunyikan tombol Unduh CV di situs."
+            >
               <Input
                 id="cv_url"
                 name="cv_url"
@@ -163,7 +175,7 @@ export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
             <Field
               label="Unggah berkas CV baru"
               htmlFor="cv_file"
-              hint="PDF, maksimal 10 MB. Jika diunggah, URL CV di atas otomatis diganti."
+              hint="PDF, maksimal 4 MB. Jika diunggah, URL CV di atas otomatis diganti."
             >
               <input
                 id="cv_file"
@@ -207,7 +219,7 @@ export function ProfileForm({ profile }: { profile: ProfileFormValues }) {
       </div>
 
       <div className="flex justify-end">
-        <SubmitButton>Simpan profil</SubmitButton>
+        <SubmitButton disabled={photo.busy}>Simpan profil</SubmitButton>
       </div>
     </form>
   );

@@ -130,8 +130,8 @@ export async function saveExperience(
     if (!file.type.startsWith("image/")) {
       return { error: `Berkas ${file.name} bukan gambar.` };
     }
-    if (file.size > 5 * 1024 * 1024) {
-      return { error: `Foto ${file.name} lebih dari 5 MB.` };
+    if (file.size > 4 * 1024 * 1024) {
+      return { error: `Foto ${file.name} lebih dari 4 MB.` };
     }
 
     const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
@@ -270,8 +270,8 @@ export async function saveCertification(
     if (!imageFile.type.startsWith("image/")) {
       return { error: "Berkas foto sertifikat harus berupa gambar." };
     }
-    if (imageFile.size > 5 * 1024 * 1024) {
-      return { error: "Ukuran foto sertifikat maksimal 5 MB." };
+    if (imageFile.size > 4 * 1024 * 1024) {
+      return { error: "Ukuran foto sertifikat maksimal 4 MB." };
     }
 
     const objectPath = `certifications/${safeFileBase(imageFile.name, "sertifikat")}-${crypto.randomUUID().slice(0, 8)}.${imageExtension(imageFile)}`;
@@ -367,8 +367,8 @@ export async function saveProfile(
     if (!photoFile.type.startsWith("image/")) {
       return { error: "Berkas foto profil harus berupa gambar." };
     }
-    if (photoFile.size > 5 * 1024 * 1024) {
-      return { error: "Ukuran foto profil maksimal 5 MB." };
+    if (photoFile.size > 4 * 1024 * 1024) {
+      return { error: "Ukuran foto profil maksimal 4 MB." };
     }
 
     const objectPath = `profile/${safeFileBase(photoFile.name, "profil")}-${crypto.randomUUID().slice(0, 8)}.${imageExtension(photoFile)}`;
@@ -393,8 +393,8 @@ export async function saveProfile(
     if (!isPdf) {
       return { error: "Berkas CV harus berupa PDF." };
     }
-    if (cvFile.size > 10 * 1024 * 1024) {
-      return { error: "Ukuran berkas CV maksimal 10 MB." };
+    if (cvFile.size > 4 * 1024 * 1024) {
+      return { error: "Ukuran berkas CV maksimal 4 MB." };
     }
 
     const objectPath = `cv/${safeFileBase(cvFile.name, "cv")}-${crypto.randomUUID().slice(0, 8)}.pdf`;

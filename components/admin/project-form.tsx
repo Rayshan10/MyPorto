@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FormMessage, SubmitButton } from "@/components/admin/form-parts";
+import { useImageCompression } from "@/components/admin/use-image-compression";
 
 export type ProjectFormValues = {
   id: string;
@@ -65,6 +66,7 @@ export function ProjectForm({
   project?: ProjectFormValues;
 }) {
   const [state, formAction] = useActionState(saveProject, {});
+  const image = useImageCompression(1920);
   const [title, setTitle] = useState(project?.title ?? "");
   const [slug, setSlug] = useState(project?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(project?.slug));
@@ -78,7 +80,9 @@ export function ProjectForm({
             Kembali
           </Link>
         </Button>
-        <SubmitButton>{project ? "Simpan perubahan" : "Tambah proyek"}</SubmitButton>
+        <SubmitButton disabled={image.busy}>
+          {project ? "Simpan perubahan" : "Tambah proyek"}
+        </SubmitButton>
       </div>
 
       {project ? <input type="hidden" name="id" value={project.id} /> : null}
@@ -237,16 +241,28 @@ export function ProjectForm({
             <Field
               label="Gambar sampul"
               htmlFor="thumbnail_file"
-              hint="JPG/PNG/WebP, maksimal 2 MB."
+              hint="JPG/PNG/WebP, maksimal 4 MB. Gambar besar dikompres otomatis."
             >
               <input
                 id="thumbnail_file"
                 name="thumbnail_file"
                 type="file"
                 accept="image/*"
+                onChange={image.onChange}
                 className="block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1 file:text-sm"
               />
             </Field>
+
+            {image.busy ? (
+              <p className="mt-2 text-xs text-muted-foreground">
+                Memproses gambar...
+              </p>
+            ) : null}
+            {image.error ? (
+              <div className="mt-3">
+                <FormMessage error={image.error} />
+              </div>
+            ) : null}
 
             <input
               type="hidden"
@@ -312,7 +328,9 @@ export function ProjectForm({
       </section>
 
       <div className="flex justify-end">
-        <SubmitButton>{project ? "Simpan perubahan" : "Tambah proyek"}</SubmitButton>
+        <SubmitButton disabled={image.busy}>
+          {project ? "Simpan perubahan" : "Tambah proyek"}
+        </SubmitButton>
       </div>
     </form>
   );

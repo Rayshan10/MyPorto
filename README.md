@@ -72,9 +72,18 @@ The script maps `Foto-<Nama>` folders to project slugs, uses `sampul.png` as the
 ### Database
 
 1. Create a Supabase project and put its URL, anon/publishable key, and service-role/secret key in `.env.local`.
-2. Run `supabase/migrations/0001_init.sql` in the SQL editor. It creates the tables, indexes, RLS policies, and the public `portfolio` storage bucket.
+2. Run every migration in `supabase/migrations/` **in order** (`0001_init.sql` through `0006_certification_details.sql`) in the SQL editor. `0001` creates the tables, indexes, RLS policies, and the public `portfolio` storage bucket; the rest add project metrics, experience documentation, and certification details.
 3. Run `supabase/seed.sql` to load the starter content (profile, 8 projects, experience, skills, certifications). It is idempotent, so it is safe to re-run.
 4. Create the admin user in Supabase Auth. Public signup is disabled, so add the account from the dashboard.
+
+### Deploy to Vercel
+
+1. Push the repository to GitHub and import it in Vercel (framework preset: Next.js).
+2. Add every variable from the list above in **Project → Settings → Environment Variables**. Set `NEXT_PUBLIC_SITE_URL` to the production domain (for example `https://rayshan.dev`) so canonical URLs, Open Graph, sitemap, and robots point to the right place.
+3. Deploy. Uploads go to the same Supabase project and are served through the public `portfolio` bucket, so no extra storage configuration is needed.
+4. After the first deploy, test the contact form, admin login, and one image/CV upload on the preview URL before promoting it to production.
+
+Images are compressed in the browser before upload and the server accepts up to 4 MB per file, staying below Vercel's 4.5 MB request limit.
 
 ## Scripts
 

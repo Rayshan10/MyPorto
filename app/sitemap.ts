@@ -3,6 +3,9 @@ import { getProjects } from "@/lib/data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+// Regenerasi tiap jam agar proyek baru ikut masuk tanpa deploy ulang.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjects();
 

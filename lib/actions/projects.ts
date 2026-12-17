@@ -66,8 +66,8 @@ export async function saveProject(
     if (!file.type.startsWith("image/")) {
       return { error: "Berkas harus berupa gambar." };
     }
-    if (file.size > 2 * 1024 * 1024) {
-      return { error: "Ukuran gambar maksimal 2 MB." };
+    if (file.size > 4 * 1024 * 1024) {
+      return { error: "Ukuran gambar maksimal 4 MB." };
     }
 
     const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";

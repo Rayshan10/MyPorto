@@ -9,15 +9,21 @@ export function SubmitButton({
   children,
   pendingLabel = "Menyimpan...",
   className,
+  disabled,
 }: {
   children: React.ReactNode;
   pendingLabel?: string;
   className?: string;
+  disabled?: boolean;
 }) {
   const { pending } = useFormStatus();
 
   return (
-    <Button type="submit" disabled={pending} className={cn("h-10", className)}>
+    <Button
+      type="submit"
+      disabled={pending || disabled}
+      className={cn("h-10", className)}
+    >
       {pending ? <Loader2 className="size-4 animate-spin" /> : null}
       {pending ? pendingLabel : children}
     </Button>

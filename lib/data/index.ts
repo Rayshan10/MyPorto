@@ -72,10 +72,8 @@ function mapProfile(row: Row): Profile {
     linkedin_url: asString(row.linkedin_url, fallbackProfile.linkedin_url),
     github_url: asString(row.github_url, fallbackProfile.github_url),
     photo_url: typeof row.photo_url === "string" ? row.photo_url : null,
-    cv_url:
-      typeof row.cv_url === "string" && row.cv_url
-        ? row.cv_url
-        : fallbackProfile.cv_url,
+    // DB adalah acuan: CV yang dikosongkan di admin menyembunyikan tombolnya.
+    cv_url: typeof row.cv_url === "string" && row.cv_url ? row.cv_url : null,
     availability: asString(row.availability, fallbackProfile.availability),
   };
 }
@@ -208,15 +206,18 @@ export async function getCertifications(): Promise<Certification[]> {
 
     if (!data || data.length === 0) return fallbackCertifications;
 
+    const rowsData = data as Row[];
+    // Kolom detail hanya ada setelah migrasi 0006 dijalankan. Selama belum,
+    // lengkapi dari katalog fallback; setelah itu DB sepenuhnya jadi acuan
+    // sehingga sertifikat yang dihapus/diubah tidak muncul kembali.
+    const migrated = rowsData.some((row) => "description" in row);
     const catalog = new Map(
       fallbackCertifications.map((item) => [item.name.toLowerCase(), item]),
     );
 
-    const rows = (data as Row[]).map((row) => {
+    const rows = rowsData.map((row) => {
       const name = asString(row.name);
-      const extra = catalog.get(name.toLowerCase());
-      // Bila migrasi 0006 belum dijalankan, lengkapi kolom baru dari katalog.
-      const legacy = !("description" in row);
+      const extra = migrated ? undefined : catalog.get(name.toLowerCase());
 
       return {
         name,
@@ -226,25 +227,19 @@ export async function getCertifications(): Promise<Certification[]> {
           typeof row.credential_url === "string"
             ? row.credential_url
             : (extra?.credential_url ?? null),
-        description: legacy
-          ? asString(row.description) || extra?.description || ""
-          : asString(row.description),
-        credential_id: legacy
-          ? asString(row.credential_id) || extra?.credential_id || ""
-          : asString(row.credential_id),
-        score: legacy
-          ? asString(row.score) || extra?.score || null
-          : asString(row.score) || null,
-        image_url:
-          asString(row.file_url) || (legacy ? (extra?.image_url ?? null) : null),
-        sort_order:
-          legacy && extra ? extra.sort_order : Number(row.sort_order) || 0,
+        description: asString(row.description) || extra?.description || "",
+        credential_id: asString(row.credential_id) || extra?.credential_id || "",
+        score: asString(row.score) || extra?.score || null,
+        image_url: asString(row.file_url) || extra?.image_url || null,
+        sort_order: extra ? extra.sort_order : Number(row.sort_order) || 0,
       } satisfies Certification;
     });
 
-    const present = new Set(rows.map((row) => row.name.toLowerCase()));
-    for (const extra of fallbackCertifications) {
-      if (!present.has(extra.name.toLowerCase())) rows.push(extra);
+    if (!migrated) {
+      const present = new Set(rows.map((row) => row.name.toLowerCase()));
+      for (const extra of fallbackCertifications) {
+        if (!present.has(extra.name.toLowerCase())) rows.push(extra);
+      }
     }
 
     return rows.sort(
